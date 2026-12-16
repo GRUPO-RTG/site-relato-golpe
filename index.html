@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Foi vítima de golpe? Conte o que aconteceu</title>
+<meta name="description" content="Conte como foi o golpe do Pix ou a fraude na sua conta. Um advogado analisa se cabe pedir na Justiça a devolução do que foi perdido.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    /* Mesmo padrão do perfil @levei1golpe (decisão do Lucas, 16/12/2026):
+       azul #2245A0, laranja #EC8A1F, vermelho #C62C2C e creme. */
+    --grafite: #2245a0;
+    --grafite-2: #1b3880;
+    --dourado: #ec8a1f;
+    --dourado-claro: #fdf0e1;
+    --fundo: #fbf6ee;
+    --linha: #eadfce;
+    --texto: #1f2430;
+    --suave: #5f6573;
+    --erro: #c62c2c;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body {
+    font-family: "Poppins", system-ui, -apple-system, "Segoe UI", sans-serif;
+    background: var(--fundo); color: var(--texto); line-height: 1.55; font-size: 16px;
+    min-height: 100vh; display: flex; flex-direction: column;
+  }
+  header { background: var(--grafite); color: #fff; padding: 18px 20px; }
+  header .marca { max-width: 640px; margin: 0 auto; display: flex; align-items: center; gap: 0; font-weight: 600; letter-spacing: .2px; }
+  header .marca span { color: var(--dourado); }
+  main { flex: 1; width: 100%; max-width: 640px; margin: 0 auto; padding: 24px 20px 40px; }
+  .progresso { height: 6px; background: var(--linha); border-radius: 99px; overflow: hidden; margin-bottom: 22px; }
+  .progresso div { height: 100%; width: 0; background: var(--dourado); transition: width .25s ease; }
+  .passo { display: none; }
+  .passo.ativo { display: block; animation: entra .2s ease; }
+  @keyframes entra { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+  h1 { font-size: 1.6rem; line-height: 1.25; margin: 8px 0 12px; }
+  h2 { font-size: 1.2rem; line-height: 1.35; margin: 0 0 6px; }
+  .dica { color: var(--suave); font-size: .92rem; margin: 0 0 16px; }
+  p { margin: 0 0 14px; }
+  .cartao { background: #fff; border: 1px solid var(--linha); border-radius: 12px; padding: 20px; }
+  .pergunta + .pergunta { margin-top: 22px; }
+  .opcoes { display: grid; gap: 10px; }
+  .opcao { display: flex; gap: 12px; align-items: flex-start; padding: 13px 14px; border: 1.5px solid var(--linha); border-radius: 10px; background: #fff; cursor: pointer; font-size: .97rem; }
+  .opcao:hover { border-color: var(--dourado); }
+  .opcao input { margin-top: 4px; accent-color: var(--dourado); flex: none; width: 18px; height: 18px; }
+  .opcao:has(input:checked) { border-color: var(--dourado); background: var(--dourado-claro); }
+  label.campo { display: block; font-weight: 500; margin-bottom: 6px; }
+  input[type=text], input[type=tel], input[type=email], select, textarea {
+    width: 100%; font: inherit; padding: 12px 13px; border: 1.5px solid var(--linha); border-radius: 10px; background: #fff; color: var(--texto);
+  }
+  input:focus, select:focus, textarea:focus { outline: none; border-color: var(--dourado); }
+  textarea { min-height: 130px; resize: vertical; }
+  .linha2 { display: grid; grid-template-columns: 110px 1fr; gap: 10px; }
+  .acoes { display: flex; gap: 10px; margin-top: 24px; }
+  button { font: inherit; font-weight: 600; border-radius: 10px; padding: 13px 20px; cursor: pointer; border: 0; }
+  .principal { background: var(--grafite); color: #fff; flex: 1; }
+  .principal:hover { background: var(--grafite-2); }
+  .principal:disabled { opacity: .6; cursor: default; }
+  .voltar { background: transparent; color: var(--grafite); border: 1.5px solid var(--linha); }
+  .erro { color: var(--erro); font-size: .9rem; margin-top: 10px; min-height: 1.2em; }
+  .consentimento { display: flex; gap: 10px; align-items: flex-start; font-size: .9rem; color: var(--suave); margin-top: 18px; }
+  .consentimento input { margin-top: 4px; accent-color: var(--dourado); width: 18px; height: 18px; flex: none; }
+  a { color: var(--grafite); }
+  .lista { padding-left: 20px; margin: 0 0 14px; }
+  .lista li { margin-bottom: 8px; }
+  .selo { display: inline-block; background: var(--dourado-claro); color: var(--grafite); border-radius: 99px; padding: 4px 12px; font-size: .82rem; font-weight: 500; }
+  .aviso { font-size: .85rem; color: var(--suave); border-top: 1px solid var(--linha); padding-top: 14px; margin-top: 22px; }
+  footer { background: #fff; border-top: 1px solid var(--linha); color: var(--suave); font-size: .8rem; padding: 18px 20px; }
+  footer div { max-width: 640px; margin: 0 auto; }
+  .demo { background: #fff4d6; border: 1px solid #e8cf8a; color: #6b5413; padding: 8px 12px; border-radius: 8px; font-size: .82rem; margin-bottom: 16px; display: none; }
+</style>
+</head>
+<body>
+<header><div class="marca">Levei<span>1</span>golpe</div></header>
+
+<main>
+  <div class="demo" id="demo">Cópia de teste: o envio não vai para o escritório.</div>
+  <div class="progresso" aria-hidden="true"><div id="barra"></div></div>
+
+  <form id="form" novalidate>
+    <!-- 0 · abertura -->
+    <section class="passo ativo" data-passo="abertura">
+      <span class="selo">Leva cerca de 3 minutos</span>
+      <h1>Foi vítima de golpe? Conte o que aconteceu</h1>
+      <p>Um advogado vai analisar se cabe pedir na Justiça a devolução do que foi perdido.</p>
+      <p class="dica">Responda com calma. Não peça nada a ninguém por mensagem e não envie senhas: aqui você só conta o que houve.</p>
+      <div class="acoes"><button type="button" class="principal" data-avancar>Começar</button></div>
+    </section>
+
+    <!-- 1 · onde mora -->
+    <section class="passo" data-passo="local">
+      <h2>Onde você mora?</h2>
+      <p class="dica">A ação é proposta na cidade de quem foi lesado.</p>
+      <div class="linha2">
+        <div>
+          <label class="campo" for="uf">Estado</label>
+          <select id="uf" data-codigo="uf" data-pergunta="Em que estado você mora?" required>
+            <option value="">UF</option>
+            <option>AC</option><option>AL</option><option>AM</option><option>AP</option><option>BA</option><option>CE</option><option>DF</option><option selected>ES</option><option>GO</option><option>MA</option><option>MG</option><option>MS</option><option>MT</option><option>PA</option><option>PB</option><option>PE</option><option>PI</option><option>PR</option><option>RJ</option><option>RN</option><option>RO</option><option>RR</option><option>RS</option><option>SC</option><option>SE</option><option>SP</option><option>TO</option>
+          </select>
+        </div>
+        <div>
+          <label class="campo" for="cidade">Cidade</label>
+          <input type="text" id="cidade" data-codigo="cidade" data-pergunta="Em que cidade você mora?" autocomplete="address-level2" maxlength="80" required>
+        </div>
+      </div>
+      <div class="erro"></div>
+      <div class="acoes"><button type="button" class="voltar" data-voltar>Voltar</button><button type="button" class="principal" data-avancar>Continuar</button></div>
+    </section>
+
+    <!-- 2 · o que aconteceu -->
+    <section class="passo" data-passo="oque">
+      <h2>O que aconteceu?</h2>
+      <p class="dica">Escolha a opção mais parecida com o seu caso.</p>
+      <div class="opcoes" data-codigo="oque" data-pergunta="O que aconteceu?" data-tipo="radio">
+        <label class="opcao"><input type="radio" name="oque" value="Fizeram Pix, compras ou transferências que eu não fiz (celular roubado, conta invadida ou acesso remoto)">Fizeram Pix, compras ou transferências que eu não fiz (celular roubado, conta invadida ou acesso remoto)</label>
+        <label class="opcao"><input type="radio" name="oque" value="Fizeram um empréstimo, aumento de limite ou resgate no meu nome durante o golpe">Fizeram um empréstimo, aumento de limite ou resgate no meu nome durante o golpe</label>
+        <label class="opcao"><input type="radio" name="oque" value="Alguém se passou por funcionário ou central do banco e eu fiz as operações seguindo as orientações">Alguém se passou por funcionário ou central do banco, e eu fiz as operações seguindo as orientações</label>
+        <label class="opcao"><input type="radio" name="oque" value="Fiz Pix para alguém que se passou por parente, amigo ou advogado">Fiz Pix para alguém que se passou por parente, amigo ou advogado</label>
+        <label class="opcao"><input type="radio" name="oque" value="Comprei produto, serviço ou investimento que era falso (site, loja, leilão, cripto, aposta)">Comprei produto, serviço ou investimento que era falso (site, loja, leilão, cripto ou aposta)</label>
+        <label class="opcao"><input type="radio" name="oque" value="Outra situação">Outra situação</label>
+      </div>
+      <div class="erro"></div>
+      <div class="acoes"><button type="button" class="voltar" data-voltar>Voltar</button><button type="button" class="principal" data-avancar>Continuar</button></div>
+    </section>
+
+    <!-- 3 · banco -->
+    <section class="passo" data-passo="banco">
+      <h2>De qual banco ou aplicativo saiu o dinheiro?</h2>
+      <p class="dica">É a sua conta, de onde o dinheiro foi tirado.</p>
+      <select id="banco" data-codigo="banco" data-pergunta="De qual banco ou aplicativo saiu o dinheiro?" required>
+        <option value="">Escolha</option>
+        <option>Banco do Brasil</option><option>Banestes</option><option>BMG</option><option>Bradesco</option><option>C6 Bank</option><option>Caixa</option><option>Inter</option><option>Itaú</option><option>Mercado Pago</option><option>Neon</option><option>Nubank</option><option>PagBank</option><option>Banco Pan</option><option>PicPay</option><option>Santander</option><option>Sicoob</option><option>Sicredi</option><option>Outro</option>
+      </select>
+      <div class="erro"></div>
+      <div class="acoes"><button type="button" class="voltar" data-voltar>Voltar</button><button type="button" class="principal" data-avancar>Continuar</button></div>
+    </section>
+
+    <!-- 4 · quanto e quando -->
+    <section class="passo" data-passo="valores">
+      <div class="pergunta">
+        <h2>Qual foi o valor total perdido?</h2>
+        <p class="dica">Some tudo: Pix, compras e empréstimos.</p>
+        <div class="opcoes" data-codigo="valor" data-pergunta="Qual foi o valor total perdido?" data-tipo="radio">
+          <label class="opcao"><input type="radio" name="valor" value="Até R$ 5 mil">Até R$ 5 mil</label>
+          <label class="opcao"><input type="radio" name="valor" value="De R$ 5 mil a R$ 10 mil">De R$ 5 mil a R$ 10 mil</label>
+          <label class="opcao"><input type="radio" name="valor" value="De R$ 10 mil a R$ 30 mil">De R$ 10 mil a R$ 30 mil</label>
+          <label class="opcao"><input type="radio" name="valor" value="Mais de R$ 30 mil">Mais de R$ 30 mil</label>
+        </div>
+      </div>
+      <div class="pergunta">
+        <h2>Quantas operações foram feitas?</h2>
+        <div class="opcoes" data-codigo="qtd" data-pergunta="Quantas operações foram feitas?" data-tipo="radio">
+          <label class="opcao"><input type="radio" name="qtd" value="Uma só">Uma só</label>
+          <label class="opcao"><input type="radio" name="qtd" value="Duas">Duas</label>
+          <label class="opcao"><input type="radio" name="qtd" value="Três ou mais">Três ou mais</label>
+        </div>
+      </div>
+      <div class="pergunta">
+        <h2>Quando aconteceu?</h2>
+        <div class="opcoes" data-codigo="quando" data-pergunta="Quando aconteceu?" data-tipo="radio">
+          <label class="opcao"><input type="radio" name="quando" value="Nos últimos 30 dias">Nos últimos 30 dias</label>
+          <label class="opcao"><input type="radio" name="quando" value="Entre 1 e 3 meses">Entre 1 e 3 meses atrás</label>
+          <label class="opcao"><input type="radio" name="quando" value="Entre 3 meses e 1 ano">Entre 3 meses e 1 ano atrás</label>
+          <label class="opcao"><input type="radio" name="quando" value="Há mais de 1 ano">Há mais de 1 ano</label>
+        </div>
+      </div>
+      <div class="erro"></div>
+      <div class="acoes"><button type="button" class="voltar" data-voltar>Voltar</button><button type="button" class="principal" data-avancar>Continuar</button></div>
+    </section>
+
+    <!-- 5 · empréstimo e aviso ao banco -->
+    <section class="passo" data-passo="banco2">
+      <div class="pergunta">
+        <h2>Durante o golpe, fizeram algum empréstimo, aumento de limite ou resgate de aplicação?</h2>
+        <div class="opcoes" data-codigo="emprestimo" data-pergunta="Durante o golpe, foi feito empréstimo, aumento de limite ou resgate?" data-tipo="radio">
+          <label class="opcao"><input type="radio" name="emprestimo" value="Sim">Sim</label>
+          <label class="opcao"><input type="radio" name="emprestimo" value="Não">Não</label>
+          <label class="opcao"><input type="radio" name="emprestimo" value="Não sei">Não sei</label>
+        </div>
+      </div>
+      <div class="pergunta">
+        <h2>Você avisou o banco?</h2>
+        <div class="opcoes" data-codigo="aviso" data-pergunta="Você avisou o banco?" data-tipo="radio">
+          <label class="opcao"><input type="radio" name="aviso" value="Sim, no mesmo dia, e tenho o protocolo">Sim, no mesmo dia, e tenho o número do protocolo</label>
+          <label class="opcao"><input type="radio" name="aviso" value="Sim, mas depois ou sem protocolo">Sim, mas depois, ou não tenho o protocolo</label>
+          <label class="opcao"><input type="radio" name="aviso" value="Ainda não">Ainda não</label>
+        </div>
+      </div>
+      <div class="erro"></div>
+      <div class="acoes"><button type="button" class="voltar" data-voltar>Voltar</button><button type="button" class="principal" data-avancar>Continuar</button></div>
+    </section>
+
+    <!-- 6 · detalhes -->
+    <section class="passo" data-passo="detalhes">
+      <div class="pergunta">
+        <h2>A operação foi feita dentro da agência, com um atendente?</h2>
+        <div class="opcoes" data-codigo="agencia" data-pergunta="A operação foi feita dentro da agência, com atendente?" data-tipo="radio">
+          <label class="opcao"><input type="radio" name="agencia" value="Sim">Sim</label>
+          <label class="opcao"><input type="radio" name="agencia" value="Não">Não</label>
+        </div>
+      </div>
+      <div class="pergunta">
+        <h2>O banco mostrou um aviso de risco, na tela ou por ligação, e a operação foi confirmada mesmo assim?</h2>
+        <div class="opcoes" data-codigo="alerta" data-pergunta="O banco avisou do risco e a operação foi confirmada mesmo assim?" data-tipo="radio">
+          <label class="opcao"><input type="radio" name="alerta" value="Sim">Sim</label>
+          <label class="opcao"><input type="radio" name="alerta" value="Não">Não</label>
+          <label class="opcao"><input type="radio" name="alerta" value="Não lembro">Não lembro</label>
+        </div>
+      </div>
+      <div class="pergunta">
+        <h2>Você tem 60 anos ou mais?</h2>
+        <div class="opcoes" data-codigo="idade" data-pergunta="Tem 60 anos ou mais?" data-tipo="radio">
+          <label class="opcao"><input type="radio" name="idade" value="Sim">Sim</label>
+          <label class="opcao"><input type="radio" name="idade" value="Não">Não</label>
+        </div>
+      </div>
+      <div class="pergunta">
+        <h2>Aconteceu alguma destas coisas?</h2>
+        <p class="dica">Marque quantas quiser, ou nenhuma.</p>
+        <div class="opcoes" data-codigo="sinais" data-pergunta="Aconteceu alguma destas coisas?" data-tipo="checkbox" data-opcional>
+          <label class="opcao"><input type="checkbox" name="sinais" value="Valor muito acima do que eu costumo movimentar">O valor foi muito acima do que eu costumo movimentar</label>
+          <label class="opcao"><input type="checkbox" name="sinais" value="Operações de madrugada ou em horário que não uso">As operações foram de madrugada, ou num horário em que não uso o banco</label>
+          <label class="opcao"><input type="checkbox" name="sinais" value="Instalaram aplicativo ou cadastraram outro celular">Instalaram um aplicativo no meu celular, ou cadastraram outro aparelho na conta</label>
+          <label class="opcao"><input type="checkbox" name="sinais" value="Transferências para várias pessoas ou empresas que não conheço">O dinheiro foi para várias pessoas ou empresas que não conheço</label>
+          <label class="opcao"><input type="checkbox" name="sinais" value="O golpista sabia dados que só o banco tinha">O golpista sabia dados que só o banco tinha (saldo, contrato, número do cartão)</label>
+        </div>
+      </div>
+      <div class="erro"></div>
+      <div class="acoes"><button type="button" class="voltar" data-voltar>Voltar</button><button type="button" class="principal" data-avancar>Continuar</button></div>
+    </section>
+
+    <!-- 7 · relato livre -->
+    <section class="passo" data-passo="relato">
+      <h2>Conte com as suas palavras</h2>
+      <p class="dica">Opcional. Como começou, o que pediram, o que você fez e o que o banco respondeu.</p>
+      <textarea id="relato" data-codigo="relato" data-pergunta="Relato com as palavras da pessoa" maxlength="1500" data-opcional></textarea>
+      <div class="erro"></div>
+      <div class="acoes"><button type="button" class="voltar" data-voltar>Voltar</button><button type="button" class="principal" data-avancar>Continuar</button></div>
+    </section>
+
+    <!-- 8 · contato -->
+    <section class="passo" data-passo="contato">
+      <h2>Para onde retornamos?</h2>
+      <p class="dica">O advogado vai falar com você pelo WhatsApp.</p>
+      <label class="campo" for="nome">Seu nome</label>
+      <input type="text" id="nome" autocomplete="name" maxlength="120" required>
+      <div style="height:14px"></div>
+      <label class="campo" for="telefone">WhatsApp com DDD</label>
+      <input type="tel" id="telefone" autocomplete="tel" inputmode="tel" placeholder="(27) 99999-9999" maxlength="20" required>
+      <div style="height:14px"></div>
+      <label class="campo" for="email">E-mail <span class="dica">(opcional)</span></label>
+      <input type="email" id="email" autocomplete="email" maxlength="120">
+      <label class="consentimento"><input type="checkbox" id="consente" required><span>Concordo que o Rabello Teixeira Advogados use estas informações para analisar o meu relato e falar comigo, como explica a <a href="privacidade.html" target="_blank" rel="noopener">política de privacidade</a>.</span></label>
+      <div class="erro"></div>
+      <div class="acoes"><button type="button" class="voltar" data-voltar>Voltar</button><button type="submit" class="principal" id="enviar">Enviar relato</button></div>
+      <p class="aviso">Enviar o relato não cria contrato nem obrigação. A análise é feita por advogado e não garante resultado.</p>
+    </section>
+
+    <!-- 9 · enviado -->
+    <section class="passo" data-passo="fim">
+      <span class="selo" id="protocoloSelo"></span>
+      <h1>Recebemos o seu relato</h1>
+      <p>Um advogado vai analisar e retornar pelo WhatsApp informado.</p>
+      <div class="cartao">
+        <h2>Enquanto isso, o que já dá para fazer</h2>
+        <ul class="lista">
+          <li><strong>Conteste no banco</strong> pelo aplicativo ou pela central e peça a devolução do Pix (MED). O pedido pode ser feito em até 80 dias da transação. Anote o protocolo.</li>
+          <li><strong>Registre o boletim de ocorrência</strong>, se ainda não registrou. Pode ser pela delegacia on-line do seu estado.</li>
+          <li><strong>Guarde tudo:</strong> comprovantes, extratos, prints das conversas com o número do golpista. Não apague nada do celular.</li>
+          <li><strong>Se o golpe foi pelo WhatsApp</strong>, denuncie o perfil no próprio aplicativo.</li>
+        </ul>
+      </div>
+    </section>
+  </form>
+</main>
+
+<footer>
+  <div>
+    Levei1golpe é um projeto de orientação do <strong>Rabello Teixeira Advogados</strong><span id="oabSociedade"></span>.
+    Responsável: Lucas Rabello, OAB/MG 144.493.
+    · <a href="privacidade.html">Política de privacidade</a>
+  </div>
+</footer>
+
+<script>
+(() => {
+  // ---------------------------------------------------------------- configuração
+  // O envio só acontece no endereço oficial. Em qualquer outro (cópia local, prévia),
+  // a página funciona inteira, mas NÃO manda o relato ao escritório: é a trava contra
+  // lead falso criado por uma cópia de teste apontada para o sistema real.
+  const ENDERECO_OFICIAL = "golpe.rabelloteixeira.adv.br";
+  const PORTA = "https://hgavytmtbphjwotegsur.supabase.co/functions/v1/site-lead";
+  // Registro da sociedade na OAB, quando o escritório informar (ex.: " · OAB/MG 0.000").
+  const OAB_SOCIEDADE = "";
+
+  const oficial = location.hostname === ENDERECO_OFICIAL;
+  if (!oficial) document.getElementById("demo").style.display = "block";
+  if (OAB_SOCIEDADE) document.getElementById("oabSociedade").textContent = OAB_SOCIEDADE;
+
+  // ---------------------------------------------------------------- origem do acesso
+  // Guarda a primeira chegada (UTM e link) para o escritório saber de qual post ou anúncio veio.
+  const CHAVE_ATRIB = "relato-golpe-atribuicao";
+  const params = new URLSearchParams(location.search);
+  const atual = {
+    ref: params.get("ref") || "", utm_source: params.get("utm_source") || "", utm_medium: params.get("utm_medium") || "",
+    utm_campaign: params.get("utm_campaign") || "", utm_content: params.get("utm_content") || "", utm_term: params.get("utm_term") || "",
+    landing_page: (location.origin + location.pathname).slice(0, 300), referrer: (document.referrer || "").slice(0, 300),
+  };
+  let atribuicao = atual;
+  try {
+    const salvo = JSON.parse(localStorage.getItem(CHAVE_ATRIB) || "null");
+    const temNovo = atual.utm_source || atual.ref;
+    if (salvo && !temNovo) atribuicao = { ...salvo, landing_page: atual.landing_page };
+    atribuicao.first_touch = (salvo && salvo.first_touch) || new Date().toISOString();
+    localStorage.setItem(CHAVE_ATRIB, JSON.stringify(atribuicao));
+  } catch { /* navegador sem armazenamento: segue com a chegada atual */ }
+
+  // ---------------------------------------------------------------- passos
+  const passos = [...document.querySelectorAll(".passo")];
+  const barra = document.getElementById("barra");
+  let i = 0;
+  const mostrar = (n) => {
+    passos[i].classList.remove("ativo");
+    i = n;
+    passos[i].classList.add("ativo");
+    barra.style.width = Math.round((i / (passos.length - 1)) * 100) + "%";
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+
+  // Lê um campo da página: select/input/textarea ou grupo de opções (radio/checkbox).
+  const valorDe = (el) => {
+    const tipo = el.dataset.tipo;
+    if (tipo === "radio") return (el.querySelector("input:checked") || {}).value || "";
+    if (tipo === "checkbox") return [...el.querySelectorAll("input:checked")].map((x) => x.value).join("; ");
+    return (el.value || "").trim();
+  };
+
+  const validar = (passo) => {
+    const erro = passo.querySelector(".erro");
+    if (erro) erro.textContent = "";
+    for (const el of passo.querySelectorAll("[data-codigo]")) {
+      if (el.hasAttribute("data-opcional")) continue;
+      if (!valorDe(el)) { erro.textContent = "Responda para continuar."; return false; }
+    }
+    if (passo.dataset.passo === "contato") {
+      const nome = document.getElementById("nome").value.trim();
+      const tel = document.getElementById("telefone").value.replace(/\D/g, "");
+      if (nome.length < 2) { erro.textContent = "Informe o seu nome."; return false; }
+      if (tel.length < 10 || tel.length > 13) { erro.textContent = "Informe o WhatsApp com DDD."; return false; }
+      if (!document.getElementById("consente").checked) { erro.textContent = "Para enviar, é preciso concordar com o uso das informações."; return false; }
+    }
+    return true;
+  };
+
+  document.querySelectorAll("[data-avancar]").forEach((b) => b.addEventListener("click", () => { if (validar(passos[i])) mostrar(i + 1); }));
+  document.querySelectorAll("[data-voltar]").forEach((b) => b.addEventListener("click", () => mostrar(Math.max(0, i - 1))));
+
+  // ---------------------------------------------------------------- montagem do relato
+  // Formato lido pelo Space (src/domain/relatoGolpe.ts): "• [codigo] Pergunta → Resposta".
+  // O texto livre perde "•" e "→" para não quebrar a leitura.
+  const limpa = (s) => String(s).replace(/[•→]/g, "-").replace(/\s+/g, " ").trim();
+  const protocolo = () => {
+    const d = new Date();
+    const dia = d.getFullYear() + String(d.getMonth() + 1).padStart(2, "0") + String(d.getDate()).padStart(2, "0");
+    const sufixo = Math.random().toString(36).slice(2, 6).toUpperCase();
+    return `GOLPE-${dia}-${sufixo}`;
+  };
+
+  const montar = (prot) => {
+    const nome = limpa(document.getElementById("nome").value);
+    const telefone = document.getElementById("telefone").value.replace(/\D/g, "");
+    const email = limpa(document.getElementById("email").value);
+    const linhas = [...document.querySelectorAll("[data-codigo]")]
+      .map((el) => ({ c: el.dataset.codigo, p: el.dataset.pergunta, v: limpa(valorDe(el)) }))
+      .filter((x) => x.v)
+      .map((x) => `• [${x.c}] ${x.p} → ${x.v}`);
+    const obs = [
+      `RELATO DE GOLPE — Protocolo ${prot}`,
+      "Origem: Auto Atendimento (Relato de golpe)",
+      `Contato: ${nome} · WhatsApp ${telefone}${email ? ` · e-mail ${email}` : ""}`,
+      "Consentimento: aceito no formulário em " + new Date().toLocaleString("pt-BR"),
+      "RESPOSTAS:",
+      ...linhas,
+    ].join("\n");
+    return { programa: "GOLPE", nome, telefone, obs, protocolo: prot, atribuicao };
+  };
+
+  // ---------------------------------------------------------------- envio
+  const form = document.getElementById("form");
+  const botao = document.getElementById("enviar");
+  let enviando = false;
+  form.addEventListener("submit", async (ev) => {
+    ev.preventDefault();
+    const passo = passos[i];
+    if (enviando || !validar(passo)) return;
+    enviando = true; botao.disabled = true; botao.textContent = "Enviando…";
+    const prot = protocolo();
+    const lead = montar(prot);
+    try {
+      if (oficial) {
+        const resp = await fetch(PORTA, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(lead) });
+        const ret = await resp.json().catch(() => null);
+        if (!resp.ok) {
+          throw new Error(resp.status === 429
+            ? (ret && ret.error) || "Recebemos muitos envios agora há pouco. Tente de novo em alguns minutos."
+            : "Não foi possível enviar agora. Tente de novo em instantes.");
+        }
+      } else {
+        window.__ultimoRelato = lead; // cópia de teste: fica só na página
+        console.info("[relato-golpe] cópia de teste, relato NÃO enviado", lead);
+      }
+      document.getElementById("protocoloSelo").textContent = "Protocolo " + prot;
+      mostrar(passos.length - 1);
+    } catch (e) {
+      passo.querySelector(".erro").textContent = e.message || "Não foi possível enviar agora.";
+    } finally {
+      enviando = false; botao.disabled = false; botao.textContent = "Enviar relato";
+    }
+  });
+})();
+</script>
+</body>
+</html>
