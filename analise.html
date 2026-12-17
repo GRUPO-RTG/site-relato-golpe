@@ -8,7 +8,7 @@
 <meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
   :root {
     /* Mesmo padrão do perfil @levei1golpe (decisão do Lucas, 16/12/2026):
@@ -17,7 +17,7 @@
     --grafite-2: #0d1e47;
     --dourado: #ec8a1f;
     --dourado-claro: #fdf0e1;
-    --fundo: #fbf6ee;
+    --fundo: #fbf5ea;
     --linha: #eadfce;
     --texto: #1f2430;
     --suave: #5f6573;
@@ -26,21 +26,26 @@
   * { box-sizing: border-box; }
   html, body { margin: 0; }
   body {
-    font-family: "Poppins", system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-family: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
     background: var(--fundo); color: var(--texto); line-height: 1.55; font-size: 16px;
     min-height: 100vh; display: flex; flex-direction: column;
   }
-  header { background: var(--grafite); color: #fff; padding: 18px 20px; }
-  header .marca { max-width: 640px; margin: 0 auto; display: flex; align-items: center; gap: 0; font-weight: 600; letter-spacing: .2px; }
-  header .marca span { color: var(--dourado); }
-  main { flex: 1; width: 100%; max-width: 640px; margin: 0 auto; padding: 24px 20px 40px; }
+  header { background: var(--grafite); padding: 14px 20px; }
+  header > div { max-width: 680px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .marca { color: #fff; font: 800 22px Archivo, "Arial Narrow", sans-serif; text-decoration: none; letter-spacing: -.3px; }
+  .marca span { color: var(--dourado); }
+  header a.mini { color: #fff; font-weight: 600; font-size: 14px; text-decoration: none; border: 1.5px solid rgba(255,255,255,.45); border-radius: 99px; padding: 8px 14px; white-space: nowrap; }
+  header a.mini:hover { border-color: var(--dourado); }
+  h1, h2 { font-family: Archivo, "Arial Narrow", sans-serif; color: var(--grafite); }
+  form { background: #fff; border: 1px solid var(--linha); border-radius: 20px; padding: clamp(20px, 4vw, 34px); box-shadow: 0 20px 40px -30px rgba(19,41,94,.35); }
+  main { flex: 1; width: 100%; max-width: 680px; margin: 0 auto; padding: 28px 16px 56px; }
   .progresso { height: 6px; background: var(--linha); border-radius: 99px; overflow: hidden; margin-bottom: 22px; }
   .progresso div { height: 100%; width: 0; background: var(--dourado); transition: width .25s ease; }
   .passo { display: none; }
   .passo.ativo { display: block; animation: entra .2s ease; }
   @keyframes entra { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
-  h1 { font-size: 1.6rem; line-height: 1.25; margin: 8px 0 12px; }
-  h2 { font-size: 1.2rem; line-height: 1.35; margin: 0 0 6px; }
+  h1 { font-size: clamp(30px, 5vw, 40px); line-height: 1.08; font-weight: 800; margin: 10px 0 14px; }
+  h2 { font-size: 1.35rem; line-height: 1.25; font-weight: 800; margin: 0 0 6px; }
   .dica { color: var(--suave); font-size: .92rem; margin: 0 0 16px; }
   p { margin: 0 0 14px; }
   .cartao { background: #fff; border: 1px solid var(--linha); border-radius: 12px; padding: 20px; }
@@ -57,13 +62,15 @@
   input[type=text], input[type=tel], input[type=email], select, textarea {
     width: 100%; font: inherit; padding: 12px 13px; border: 1.5px solid var(--linha); border-radius: 10px; background: #fff; color: var(--texto);
   }
-  input:focus, select:focus, textarea:focus { outline: none; border-color: var(--dourado); }
+  input:focus, select:focus, textarea:focus { outline: none; border-color: var(--dourado); box-shadow: 0 0 0 3px var(--dourado-claro); }
+  button:focus-visible, a:focus-visible { outline: 3px solid var(--grafite); outline-offset: 2px; }
   textarea { min-height: 130px; resize: vertical; }
   .linha2 { display: grid; grid-template-columns: 110px 1fr; gap: 10px; }
   .acoes { display: flex; gap: 10px; margin-top: 24px; }
   button { font: inherit; font-weight: 600; border-radius: 10px; padding: 13px 20px; cursor: pointer; border: 0; }
-  .principal { background: var(--grafite); color: #fff; flex: 1; }
-  .principal:hover { background: var(--grafite-2); }
+  .principal { background: var(--dourado); color: var(--grafite-2); flex: 1; box-shadow: 0 4px 0 #c46d10; }
+  .principal:hover { filter: brightness(1.04); }
+  .principal:active { transform: translateY(2px); box-shadow: 0 2px 0 #c46d10; }
   .principal:disabled { opacity: .6; cursor: default; }
   .voltar { background: transparent; color: var(--grafite); border: 1.5px solid var(--linha); }
   .erro { color: var(--erro); font-size: .9rem; margin-top: 10px; min-height: 1.2em; }
@@ -74,13 +81,11 @@
   .lista li { margin-bottom: 8px; }
   .selo { display: inline-block; background: var(--dourado-claro); color: var(--grafite); border-radius: 99px; padding: 4px 12px; font-size: .82rem; font-weight: 500; }
   .aviso { font-size: .85rem; color: var(--suave); border-top: 1px solid var(--linha); padding-top: 14px; margin-top: 22px; }
-  footer { background: #fff; border-top: 1px solid var(--linha); color: var(--suave); font-size: .8rem; padding: 18px 20px; }
-  footer div { max-width: 640px; margin: 0 auto; }
   .demo { background: #fff4d6; border: 1px solid #e8cf8a; color: #6b5413; padding: 8px 12px; border-radius: 8px; font-size: .82rem; margin-bottom: 16px; display: none; }
 </style>
 </head>
 <body>
-<header><div class="marca">Levei<span>1</span>golpe</div></header>
+<header><div><a class="marca" href="./">Levei<span>1</span>golpe</a><a class="mini" href="./">Entender os golpes</a></div></header>
 
 <main>
   <div class="demo" id="demo">Cópia de teste: o envio não vai para o escritório.</div>
@@ -289,13 +294,6 @@
   </form>
 </main>
 
-<footer>
-  <div>
-    Levei1golpe é o núcleo de orientação e combate a golpes bancários do <strong>Rabello Teixeira Advogados</strong><span id="oabSociedade"></span>.
-    Responsável: Lucas Rabello, OAB/MG 144.493.
-    · <a href="privacidade.html">Política de privacidade</a>
-  </div>
-</footer>
 
 <script>
 (() => {
@@ -305,12 +303,9 @@
   // lead falso criado por uma cópia de teste apontada para o sistema real.
   const ENDERECO_OFICIAL = "golpes.rabelloteixeira.adv.br";
   const PORTA = "https://hgavytmtbphjwotegsur.supabase.co/functions/v1/site-lead";
-  // Registro da sociedade na OAB, quando o escritório informar (ex.: " · OAB/MG 0.000").
-  const OAB_SOCIEDADE = "";
 
   const oficial = location.hostname === ENDERECO_OFICIAL;
   if (!oficial) document.getElementById("demo").style.display = "block";
-  if (OAB_SOCIEDADE) document.getElementById("oabSociedade").textContent = OAB_SOCIEDADE;
 
   // ---------------------------------------------------------------- origem do acesso
   // Guarda a primeira chegada (UTM e link) para o escritório saber de qual post ou anúncio veio.
@@ -325,7 +320,7 @@
   try {
     const salvo = JSON.parse(localStorage.getItem(CHAVE_ATRIB) || "null");
     const temNovo = atual.utm_source || atual.ref;
-    if (salvo && !temNovo) atribuicao = { ...salvo, landing_page: atual.landing_page };
+    if (salvo && !temNovo) atribuicao = { ...salvo, landing_page: salvo.landing_page || atual.landing_page };
     atribuicao.first_touch = (salvo && salvo.first_touch) || new Date().toISOString();
     localStorage.setItem(CHAVE_ATRIB, JSON.stringify(atribuicao));
   } catch { /* navegador sem armazenamento: segue com a chegada atual */ }
