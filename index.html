@@ -1,335 +1,53 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Golpes bancários e Pix</title>
-<meta name="claude:search" content="Página de orientação sobre golpes do Pix e fraudes bancárias: como funcionam os golpes mais comuns, números oficiais, reportagens recentes, o que fazer nas primeiras horas e mitos e verdades. Visual creme, azul-marinho e laranja, com um celular ilustrado mostrando uma falsa central. Termina com um botão para pedir a análise do caso.">
-<meta name="description" content="Como funcionam os golpes do Pix e as fraudes bancárias, o que fazer nas primeiras horas e quando o banco pode ter de responder. Se você caiu num golpe, peça a análise do seu caso.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#13295E">
+<meta name="description" content="Informações sobre golpes do Pix, fraudes bancárias, providências imediatas e análise individual de relatos.">
+<title>Levei1golpe · Golpes bancários e Pix</title>
 <meta name="robots" content="noindex">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-  /* Identidade do @levei1golpe (decisão do Lucas, 16/12/2026): azul-marinho #13295E,
-     laranja #EC8A1F, vermelho #C62C2C e creme com arco laranja. */
-  :root { color-scheme: light; --azul: #13295e; --azul2: #0b1a3f; --lar: #ec8a1f; --lar2: #fdebd5; --verm: #c62c2c; --creme: #fbf5ea; --ink: #18203a; --suave: #555d70; --linha: #e8dcc8; }
-  * { box-sizing: border-box; min-width: 0; }
-  html { scroll-behavior: smooth; scroll-padding-top: 80px; }
-  body { margin: 0; background: var(--creme); color: var(--ink); font: 16px/1.6 Inter, system-ui, -apple-system, "Segoe UI", sans-serif; overflow-x: clip; }
-  h1, h2, h3, .marca, .num b { font-family: Archivo, "Arial Narrow", system-ui, sans-serif; }
-  h1 { font-size: clamp(34px, 5.4vw, 56px); line-height: 1.04; font-weight: 800; margin: 0 0 18px; color: var(--azul); letter-spacing: -.5px; }
-  h2 { font-size: clamp(28px, 3.8vw, 42px); line-height: 1.08; font-weight: 800; margin: 0 0 14px; color: var(--azul); }
-  h3 { font-size: 20px; line-height: 1.2; font-weight: 800; margin: 0 0 8px; color: var(--azul); }
-  p { margin: 0 0 14px; }
-  a { color: var(--azul); }
-  .band { padding: clamp(40px, 6vw, 88px) max(5vw, 16px); }
-  .wrap { max-width: 1180px; margin: 0 auto; }
-  .intro { max-width: 640px; color: var(--suave); font-size: 17px; margin-bottom: 32px; }
-
-  /* topo */
-  .topo { background: var(--creme); border-bottom: 1px solid var(--linha); padding: 10px max(5vw, 16px); position: sticky; top: 0; z-index: 5; }
-  .marca img { display: block; height: 46px; width: auto; }
-  .topo .wrap { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-  .marca { color: #fff; font-weight: 800; font-size: 22px; text-decoration: none; letter-spacing: -.3px; }
-  .marca span { color: var(--lar); }
-  .topo a.mini { color: var(--azul); font-weight: 600; font-size: 14px; text-decoration: none; border: 1.5px solid var(--azul); border-radius: 99px; padding: 8px 14px; white-space: nowrap; }
-  .topo a.mini:hover { border-color: var(--lar); }
-
-  /* botão */
-  .botao { display: inline-flex; align-items: center; gap: 10px; background: var(--lar); color: var(--azul2); font-weight: 700; font-size: 17px; text-decoration: none; padding: 16px 26px; border-radius: 12px; box-shadow: 0 6px 0 #c46d10; transition: transform .1s; }
-  .botao:hover { transform: translateY(-1px); }
-  .botao:active { transform: translateY(3px); box-shadow: 0 3px 0 #c46d10; }
-  .botao:focus-visible, .topo a:focus-visible { outline: 3px solid var(--azul); outline-offset: 3px; }
-  .nota { font-size: 14px; color: var(--suave); margin-top: 16px; }
-
-  /* abertura */
-  .hero { position: relative; overflow: hidden; padding-top: clamp(32px, 5vw, 72px); }
-  .hero::before { content: ""; position: absolute; width: 900px; height: 900px; right: -320px; top: -180px; border-radius: 50%; border: 70px solid var(--lar); opacity: .9; }
-  .hero::after { content: ""; position: absolute; width: 620px; height: 620px; right: -170px; top: -40px; border-radius: 50%; border: 28px solid var(--lar2); }
-  .hero .wrap { position: relative; z-index: 1; display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); gap: clamp(28px, 5vw, 72px); align-items: center; }
-  .hero p.lead { font-size: 19px; max-width: 560px; color: var(--ink); }
-  .alerta { display: inline-block; background: var(--verm); color: #fff; font-weight: 700; font-size: 14px; padding: 6px 12px; border-radius: 6px; margin-bottom: 18px; }
-
-  /* celular */
-  .cel { justify-self: center; width: min(320px, 100%); aspect-ratio: 9 / 18.5; background: var(--azul2); border-radius: 42px; padding: 12px; box-shadow: 0 30px 50px -20px rgba(11,26,63,.55), inset 0 0 0 2px #2b3f73; position: relative; }
-  .tela { background: #f2f4f8; border-radius: 32px; height: 100%; overflow: hidden; display: flex; flex-direction: column; }
-  .tela .cab { background: #fff; padding: 30px 16px 12px; display: flex; gap: 10px; align-items: center; border-bottom: 1px solid #e3e6ee; }
-  .tela .av { width: 38px; height: 38px; border-radius: 50%; background: linear-gradient(135deg, #2f5bd3, #13295e); color: #fff; display: grid; place-items: center; font-weight: 800; font-family: Archivo, sans-serif; flex: none; }
-  .tela .cab b { display: block; font-size: 14px; line-height: 1.2; }
-  .tela .cab small { color: #2e9b57; font-size: 12px; }
-  .msgs { padding: 14px 12px; display: grid; gap: 10px; align-content: start; flex: 1; }
-  .b { max-width: 86%; padding: 9px 12px; border-radius: 14px; font-size: 13.5px; line-height: 1.4; background: #fff; box-shadow: 0 1px 1px rgba(0,0,0,.06); }
-  .b.eu { justify-self: end; background: #dcf2ff; }
-  .b.perigo { border: 2px solid var(--verm); }
-  .selo-golpe { position: absolute; left: -14px; bottom: 9%; transform: rotate(-8deg); background: var(--verm); color: #fff; font-family: Archivo, sans-serif; font-weight: 800; font-size: 22px; padding: 8px 16px; border-radius: 8px; box-shadow: 0 10px 20px -8px rgba(198,44,44,.6); }
-  .legenda { text-align: center; font-size: 13px; color: var(--suave); margin-top: 14px; }
-
-  /* números */
-  .numeros { background: var(--azul); color: #fff; }
-  .numeros h2 { color: #fff; }
-  .num-grade { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 28px; margin-top: 26px; }
-  .num b { display: block; font-size: clamp(38px, 4.6vw, 58px); line-height: 1; color: var(--lar); font-weight: 800; margin-bottom: 10px; }
-  .num p { font-size: 15px; color: #dfe5f5; margin: 0 0 8px; }
-  .num a, .num small { color: #9fb0da; font-size: 13px; }
-
-  /* golpes */
-  .golpes-grade { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 330px), 1fr)); gap: 18px; }
-  .golpe { background: #fff; border-radius: 16px; padding: 24px; border: 1px solid var(--linha); display: flex; flex-direction: column; }
-  .golpe p { color: var(--suave); }
-  .golpe .sinal { margin-top: auto; background: #fdeeee; color: #8e1f1f; border-radius: 10px; padding: 10px 12px; font-size: 14.5px; margin-bottom: 0; }
-  .golpe .sinal strong { color: var(--verm); }
-
-  /* notícias */
-  .noticias { background: #fff; }
-  .grade-not { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
-  .noticia { display: flex; flex-direction: column; background: var(--creme); border-radius: 16px; overflow: hidden; text-decoration: none; color: var(--ink); border: 1px solid var(--linha); transition: transform .15s, box-shadow .15s; }
-  .noticia:hover { transform: translateY(-3px); box-shadow: 0 18px 30px -22px rgba(19,41,94,.5); }
-  .noticia:focus-visible { outline: 3px solid var(--azul); outline-offset: 3px; }
-  .noticia .foto { position: relative; aspect-ratio: 16 / 9; background: var(--azul); }
-  .noticia .foto img { width: 100%; height: 100%; object-fit: cover; display: block; }
-  .noticia .foto span { position: absolute; left: 12px; bottom: 12px; background: #fff; color: var(--azul); font-weight: 700; font-size: 13px; padding: 4px 10px; border-radius: 6px; }
-  .noticia .foto.sem img { display: none; }
-  .noticia .foto.sem span { left: 50%; top: 50%; bottom: auto; transform: translate(-50%, -50%); font-size: 16px; }
-  .noticia .texto { padding: 18px 20px 20px; display: flex; flex-direction: column; flex: 1; }
-  .noticia small { color: var(--suave); font-size: 13px; margin-bottom: 6px; }
-  .noticia h3 { font-size: 19px; }
-  .noticia p { color: var(--suave); margin: 0 0 14px; font-size: 15px; }
-  .noticia em { margin-top: auto; font-style: normal; font-weight: 600; color: var(--azul); font-size: 14px; }
-  .noticia.destaque { grid-column: 1 / -1; flex-direction: row; background: var(--azul); border-color: var(--azul); color: #fff; }
-  .noticia.destaque .foto { flex: 1.2; aspect-ratio: auto; min-height: 300px; }
-  .noticia.destaque .texto { flex: 1; padding: clamp(22px, 3vw, 40px); justify-content: center; }
-  .noticia.destaque h3 { color: #fff; font-size: clamp(24px, 2.6vw, 32px); line-height: 1.12; }
-  .noticia.destaque small, .noticia.destaque p { color: #dfe5f5; }
-  .noticia.destaque p { font-size: 16px; }
-  .noticia.destaque em { color: var(--lar); margin-top: 6px; }
-  .ressalva { font-size: 14px; color: var(--suave); margin-top: 18px; }
-
-  /* primeiras horas */
-  .passos { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; counter-reset: p; }
-  .passo { background: #fff; border-radius: 16px; padding: 22px; border: 1px solid var(--linha); position: relative; }
-  .passo::before { counter-increment: p; content: counter(p); display: grid; place-items: center; width: 42px; height: 42px; border-radius: 50%; background: var(--lar); color: var(--azul2); font: 800 20px Archivo, sans-serif; margin-bottom: 14px; }
-  .passo p { color: var(--suave); margin: 0; font-size: 15px; }
-  .passo.urgente { background: var(--azul); border-color: var(--azul); }
-  .passo.urgente h3 { color: #fff; }
-  .passo.urgente p { color: #dfe5f5; }
-
-  /* Justiça */
-  .justica .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(28px, 5vw, 64px); align-items: start; }
-  blockquote { margin: 0 0 18px; padding: 24px 26px; background: var(--lar2); border-radius: 16px; font-size: 18px; line-height: 1.5; color: var(--azul2); }
-  blockquote cite { display: block; font-style: normal; font-weight: 600; font-size: 14px; margin-top: 10px; color: var(--azul); }
-  .pesa { list-style: none; padding: 0; margin: 0 0 14px; display: grid; gap: 10px; }
-  .pesa li { background: #fff; border: 1px solid var(--linha); border-radius: 12px; padding: 12px 14px 12px 44px; position: relative; }
-  .pesa li::before { content: ""; position: absolute; left: 16px; top: 17px; width: 14px; height: 14px; border-radius: 50%; background: var(--lar); }
-
-  /* mito ou verdade */
-  .mitos { background: #fff; }
-  .mitos-grade { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 16px; }
-  .mito { border-radius: 16px; padding: 22px; background: var(--creme); }
-  .mito .frase { font-family: Archivo, sans-serif; font-weight: 800; font-size: 19px; line-height: 1.25; color: var(--azul); margin-bottom: 12px; }
-  .tag { display: inline-block; font-weight: 700; font-size: 13px; padding: 4px 10px; border-radius: 6px; margin-bottom: 10px; color: #fff; }
-  .tag.g { background: var(--verm); }
-  .tag.v { background: #2e7d4f; }
-  .tag.d { background: var(--azul); }
-  .mito p { margin: 0; color: var(--suave); font-size: 15px; }
-
-  /* chamada final */
-  .final { background: var(--lar); position: relative; overflow: hidden; }
-  .final::after { content: ""; position: absolute; width: 520px; height: 520px; right: -160px; bottom: -300px; border-radius: 50%; border: 50px solid rgba(255,255,255,.25); }
-  .final .wrap { position: relative; z-index: 1; display: flex; justify-content: space-between; align-items: center; gap: 28px; flex-wrap: wrap; }
-  .final h2 { color: var(--azul2); margin-bottom: 8px; }
-  .final p { color: var(--azul2); margin: 0; font-size: 17px; max-width: 560px; }
-  .final .botao { background: var(--azul); color: #fff; box-shadow: 0 6px 0 var(--azul2); }
-
-  @media (max-width: 900px) {
-    .hero .wrap, .justica .wrap { grid-template-columns: minmax(0, 1fr); }
-    .num-grade, .passos, .grade-not { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .noticia.destaque { flex-direction: column; }
-    .noticia.destaque .foto { aspect-ratio: 16 / 9; min-height: 0; flex: none; }
-    .hero::before { width: 620px; height: 620px; right: -360px; top: auto; bottom: -260px; border-width: 50px; }
-    .hero::after { display: none; }
-  }
-  @media (max-width: 560px) {
-    .num-grade, .passos, .grade-not { grid-template-columns: minmax(0, 1fr); }
-    .cel { width: min(280px, 92%); }
-    .selo-golpe { left: -6px; font-size: 18px; }
-    .topo a.mini { padding: 7px 11px; font-size: 13px; }
-  }
-  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .botao, .noticia { transition: none; } }
+:root{--navy:#13295E;--orange:#EC8A1F;--red:#C62C2C;--cream:#FBF6EC;--paper:#fffdfa;--ink:#212e48;--muted:#536078;--line:#e4ddcf;--max:1120px;--radius:18px;--shadow:0 12px 36px #13295e0b}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:88px}body{margin:0;background:#fff;color:var(--ink);font:16px/1.6 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}a{color:var(--navy);text-underline-offset:3px}button,a,summary{-webkit-tap-highlight-color:transparent}a:focus-visible,summary:focus-visible{outline:3px solid var(--red);outline-offset:4px}h1,h2,h3,p{margin:0}h1,h2,h3{color:var(--navy);line-height:1.15;letter-spacing:-.035em}h1{font-size:clamp(2.35rem,5.8vw,4.6rem);font-weight:850;max-width:15ch}h2{font-size:clamp(1.65rem,3.4vw,2.65rem);font-weight:800}h3{font-size:1.17rem;font-weight:780;letter-spacing:-.02em}p{margin-top:10px}.wrap{width:min(var(--max),calc(100% - 40px));margin:auto}.section{padding:64px 0}.section-head{margin-bottom:24px;max-width:720px}.section-head p,.muted{color:var(--muted)}.eyebrow{display:block;color:var(--navy);font-size:.73rem;letter-spacing:.12em;font-weight:850;text-transform:uppercase;margin-bottom:10px}.eyebrow:before{content:"";display:inline-block;width:18px;height:3px;background:var(--orange);vertical-align:middle;margin-right:8px;border-radius:2px}.skip{position:absolute;left:10px;top:-100px;z-index:100;background:white;padding:12px}.skip:focus{top:5px}.header{position:sticky;top:0;z-index:20;background:#fff;border-bottom:3px solid var(--orange);box-shadow:0 6px 18px -14px #13295e66}.header-inner{height:72px;display:flex;align-items:center;justify-content:space-between;gap:12px}.brand img{display:block;height:36px;width:auto}.brand{display:inline-flex;align-items:center;gap:8px;color:var(--navy);text-decoration:none;line-height:1;font-size:1.55rem;font-weight:900;letter-spacing:-.085em;white-space:nowrap}.brand b{display:inline-grid;place-items:center;width:25px;height:32px;background:var(--red);color:white;border-radius:7px;font-size:1.6rem;letter-spacing:-.04em;transform:rotate(-5deg)}.brand span span{color:var(--red)}.head-nav{display:flex;gap:22px;align-items:center}.head-nav>a:not(.btn){font-weight:650;font-size:.87rem;text-decoration:none}.btn{display:inline-flex;justify-content:center;align-items:center;gap:10px;text-decoration:none;color:var(--navy);background:var(--orange);padding:14px 20px;min-height:52px;font-weight:800;border-radius:12px;font-size:1rem;line-height:1.25;text-align:center;transition:background .15s}.btn:hover{background:#f4a64b}.btn.small{font-size:.85rem;min-height:44px;padding:11px 15px}.btn .arrow{font-size:1.25rem;line-height:1}.hero{padding:48px 0 44px;background:var(--navy);position:relative;overflow:hidden}.hero:after{content:"";position:absolute;width:560px;height:560px;right:-200px;top:-260px;border-radius:50%;border:46px solid var(--orange);opacity:.95}.hero .wrap{position:relative;z-index:1}.hero h1{color:#fff}.hero h1{max-width:none}.hero h1 em{color:#FF4B4B!important;white-space:nowrap}.hero p.sub{color:#fff;font-size:clamp(1.35rem,2.4vw,1.9rem);font-weight:400;letter-spacing:-.01em;margin-top:8px;line-height:1.25}.hero .eyebrow{color:#fff}.hero .trust{color:#dce4f5}.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:56px;align-items:center}.hero h1 em{font-style:normal;color:var(--red)}.hero p{max-width:57ch;font-size:1.05rem;color:#dce4f5}.hero .btn{margin-top:22px}.trust{display:flex;gap:9px;align-items:center;flex-wrap:wrap;margin-top:12px;font-size:.83rem;color:var(--muted)}.trust svg{width:18px;height:18px;flex:none;stroke:currentColor;fill:none;stroke-width:1.8}.quick{border-left:4px solid var(--orange);padding:18px 24px;background:#fff;border-radius:0 14px 14px 0;box-shadow:var(--shadow)}.quick h2{font-size:1.22rem}.quick a{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;text-decoration:none;font-weight:650;font-size:.95rem;border-bottom:1px solid var(--line)}.quick a:last-child{border:0;padding-bottom:0}.news-section{padding:40px 0 44px;background:#fff}.news-head{display:flex;align-items:end;justify-content:space-between;gap:16px;margin-bottom:18px}.news-head h2{font-size:clamp(1.55rem,3vw,2.2rem)}.news-head p{font-size:.9rem;color:var(--muted)}.news-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.news-card{display:flex;flex-direction:column;min-width:0;overflow:hidden;background:#fff;border:1px solid var(--line);border-radius:var(--radius);text-decoration:none;box-shadow:var(--shadow)}.news-card.feature{grid-column:span 2;grid-row:span 2}.news-img{aspect-ratio:16/9;background:#e9e3d6;position:relative;overflow:hidden;display:grid;place-items:center;color:var(--muted);font-size:.78rem;text-align:center}.news-img img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}.news-img .missing{padding:15px;max-width:22ch}.news-img img[hidden]{display:none}.feature .news-img{aspect-ratio:16/10}.news-body{padding:14px;display:flex;flex-direction:column;gap:7px;flex:1}.feature .news-body{padding:20px}.news-meta{font-size:.72rem;line-height:1.4;color:var(--muted)}.news-meta strong{color:var(--navy)}.news-body h3{font-size:1rem;line-height:1.3}.feature h3{font-size:clamp(1.35rem,2.2vw,1.8rem)}.news-body p{font-size:.84rem;line-height:1.5;color:var(--muted);margin:0}.news-link{font-weight:750;font-size:.78rem;margin-top:auto;padding-top:6px}.news-card:hover h3{text-decoration:underline;text-underline-offset:3px}.caption{font-size:.78rem;line-height:1.6;color:var(--muted);margin-top:14px}.urgent{background:var(--navy);color:#fff;padding:48px 0}.urgent h2,.urgent h3,.urgent .eyebrow{color:white}.urgent .section-head p{color:#dce4f5}.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;counter-reset:step}.step{counter-increment:step;padding:20px;background:#ffffff0b;border:1px solid #ffffff30;border-radius:15px}.step:before{content:"0" counter(step);font-size:.85rem;font-weight:850;color:#ffd097;display:block;margin-bottom:15px}.step p{font-size:.92rem;color:#e1e7f4}.step a{color:#ffd097}.urgent .caption{color:#dce4f5}.guide-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:28px;align-items:start}.accordion{display:grid;gap:10px}details{border:1px solid var(--line);background:var(--paper);border-radius:13px;overflow:hidden}summary{list-style:none;display:flex;align-items:center;gap:12px;min-height:62px;cursor:pointer;padding:14px 17px;font-weight:760;color:var(--navy);line-height:1.35}summary::-webkit-details-marker{display:none}summary:after{content:"+";margin-left:auto;font-size:1.5rem;font-weight:400;flex:none}details[open] summary:after{content:"−"}.detail-body{padding:0 17px 17px}.detail-body p{font-size:.95rem;margin-top:4px}.warning{display:block;border-left:3px solid var(--red);padding:9px 12px;background:#fbefea;color:#7e2222;font-size:.86rem;margin-top:12px;border-radius:0 7px 7px 0}.illustration{background:#f3f5fa;border:1px solid var(--line);border-radius:22px;padding:18px}.chat{background:var(--paper);border:1px solid var(--line);border-radius:16px;overflow:hidden}.chat-head{display:flex;align-items:center;gap:10px;background:var(--navy);color:white;padding:14px;font-size:.87rem;line-height:1.3}.chat-head b{background:white;color:var(--navy);border-radius:50%;width:33px;height:33px;display:grid;place-items:center}.chat-head small{display:block;color:#dce4f5}.bubbles{padding:16px;display:flex;flex-direction:column;gap:12px}.bubble{background:#f0ece3;padding:10px 12px;font-size:.88rem;line-height:1.5;max-width:90%;border-radius:12px 12px 12px 3px}.bubble.mine{align-self:flex-end;background:#e4ebfb;border-radius:12px 12px 3px 12px}.chat-alert{color:var(--red);font-weight:850;border-top:1px solid var(--line);text-align:center;padding:10px}.legal{background:var(--cream);border-block:1px solid var(--line)}.legal-grid{display:grid;grid-template-columns:1fr 1fr;gap:36px;align-items:start}.legal blockquote{margin:20px 0 12px;padding:18px 20px;border-left:4px solid var(--orange);background:#fff;border-radius:0 12px 12px 0;font-size:1rem;color:var(--navy)}.legal cite{display:block;font-weight:750;font-style:normal;font-size:.8rem;margin-top:10px}.checklist{list-style:none;margin:12px 0 0;padding:0}.checklist li{display:flex;gap:12px;border-bottom:1px solid var(--line);padding:12px 0;font-size:.96rem}.checklist li:before{content:"✓";color:var(--navy);font-weight:900;flex:none}.checklist li:last-child{border:0}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.stat{padding:20px;border-top:3px solid var(--orange);border-radius:0 0 12px 12px;background:#f7f4ee}.stat strong{font-size:clamp(1.7rem,3vw,2.7rem);color:var(--navy);letter-spacing:-.06em;line-height:1.15}.stat p{font-size:.9rem}.stat a{display:block;margin-top:12px;font-size:.74rem;color:var(--muted)}.faq{padding-top:0}.faq .accordion{grid-template-columns:1fr 1fr;align-items:start}.tag{font-size:.66rem;letter-spacing:.02em;text-transform:uppercase;font-weight:850;border:1px solid var(--line);border-radius:5px;padding:4px 6px;flex:none}.tag.false{color:var(--red);border-color:#e7b7b7}.final{padding:52px 0;background:var(--navy);color:#fff}.final-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:38px;align-items:center}.final h2,.final .eyebrow{color:white}.final p{color:#e2e9f8;max-width:56ch}.final .btn{margin-top:20px}.final .trust{color:#e2e9f8}.final-steps{padding:20px;border:1px solid #ffffff40;border-radius:16px;display:grid;gap:14px}.final-steps div{display:flex;gap:12px;align-items:center;font-size:.95rem}.final-steps b{background:#ffffff17;color:#ffd097;width:30px;height:30px;flex:none;border-radius:50%;display:grid;place-items:center}.footer{padding:24px 0;border-top:1px solid var(--line);color:var(--muted);font-size:.78rem}.foot-inner{display:flex;justify-content:space-between;gap:15px;align-items:center;flex-wrap:wrap}.footer p{margin:0}.footer .nucleo{color:var(--navy);font-weight:700;font-size:.86rem}.footer .contatos{margin-top:4px}.footer a{font-weight:650}.foot-links{display:flex;gap:15px;flex-wrap:wrap}
+@media(max-width:900px){.head-nav>a:not(.btn){display:none}.hero-grid{gap:24px}.news-grid{grid-template-columns:repeat(2,1fr)}.news-card.feature{grid-row:auto;grid-column:span 2;display:grid;grid-template-columns:1fr 1fr}.feature .news-img{aspect-ratio:auto;min-height:200px}.steps,.stats{grid-template-columns:repeat(2,1fr)}.guide-grid,.legal-grid,.final-grid{gap:24px}}
+@media(max-width:600px){html{scroll-padding-top:72px}.hero:after{width:240px;height:240px;right:-160px;top:auto;bottom:-170px;border-width:24px}.wrap{width:calc(100% - 32px)}.header-inner{height:60px}.brand img{height:28px}.btn.small{font-size:.78rem;padding:9px 12px}.hero{padding:24px 0 22px}.hero-grid{display:block}.hero h1{font-size:clamp(2rem,8.6vw,2.7rem);max-width:16ch}.hero p{font-size:1rem;line-height:1.5}.hero .btn,.final .btn{width:100%;margin-top:17px}.trust{font-size:.78rem;margin-top:10px}.quick{display:none}.news-section{padding:22px 0 26px}.news-head{display:block;margin-bottom:12px}.news-head p{margin-top:5px}.news-grid{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin:0 -16px;padding:0 16px 12px;scrollbar-width:thin;scrollbar-color:#bcb4a7 transparent}.news-card,.news-card.feature{display:flex;flex:0 0 85%;scroll-snap-align:center;max-width:360px}.news-card .news-img,.feature .news-img{aspect-ratio:16/9;min-height:0}.news-body,.feature .news-body{padding:15px}.news-body h3,.feature h3{font-size:1.23rem}.news-body p{font-size:.9rem}.news-meta{font-size:.74rem}.caption{margin-top:8px}.section{padding:38px 0}.section-head{margin-bottom:18px}.section-head p{font-size:.96rem}.urgent{padding:32px 0}.steps{grid-template-columns:1fr;gap:10px}.step{display:grid;grid-template-columns:34px 1fr;gap:0 10px;padding:14px}.step:before{grid-row:span 2;margin:0;padding-top:2px;font-size:1rem}.step h3{font-size:1.06rem}.step p{margin-top:5px;font-size:.94rem}.guide-grid,.legal-grid,.final-grid{grid-template-columns:1fr}.guide-grid{gap:20px}.illustration{padding:14px}.stats{gap:9px}.stat{padding:13px}.stat p{font-size:.83rem;line-height:1.45}.stat a{font-size:.69rem}.faq{padding-top:0}.faq .accordion{grid-template-columns:1fr}.final{padding:36px 0}.final-steps{order:2}.footer{padding:20px 0}.foot-inner{display:block}.foot-links{margin-top:9px}.tag{font-size:.61rem}summary{padding:13px;gap:8px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}@media print{.header{position:static}.news-grid{display:grid}.news-card{break-inside:avoid}}
 </style>
 </head>
 <body>
-
-<header class="topo">
-  <div class="wrap">
-    <a class="marca" href="./"><img src="logo-levei1golpe.png" alt="Levei1golpe" width="96" height="48"></a>
-    <a class="mini" href="analise.html">Analisar meu caso</a>
-  </div>
-</header>
-
-<section class="band hero">
-  <div class="wrap">
-    <div>
-      <span class="alerta">Golpes do Pix e fraudes bancárias</span>
-      <h1>Caiu num golpe? Entenda o que aconteceu e o que ainda dá para fazer</h1>
-      <p class="lead">Falsa central, conta invadida, empréstimo feito no meio do golpe. Aqui você vê como esses golpes funcionam, o que fazer nas primeiras horas e quando o banco pode ter de responder pelo prejuízo.</p>
-      <a class="botao" href="analise.html">Quero que analisem o meu caso →</a>
-      <p class="nota">Leva cerca de 3 minutos. Ninguém vai pedir a sua senha.</p>
-    </div>
-    <div>
-      <div class="cel" role="img" aria-label="Exemplo ilustrativo: conversa de golpe da falsa central no celular">
-        <div class="tela">
-          <div class="cab"><div class="av">B</div><div><b>Central de Segurança</b><small>online</small></div></div>
-          <div class="msgs">
-            <div class="b">Identificamos uma compra de R$ 4.890,00 no seu cartão. Foi você?</div>
-            <div class="b eu">Não fui eu!</div>
-            <div class="b">Fique tranquilo. Para proteger o seu saldo, vamos transferir tudo para uma conta segura.</div>
-            <div class="b perigo">Confirme o Pix com o código que acabamos de enviar por SMS.</div>
-          </div>
-        </div>
-        <div class="selo-golpe">É golpe</div>
-      </div>
-      <p class="legenda">Exemplo ilustrativo de falsa central.</p>
-    </div>
-  </div>
-</section>
-
-<section class="band noticias" id="noticias">
-  <div class="wrap">
-    <h2>Nas notícias</h2>
-    <p class="intro">Casos recentes que mostram como esses golpes estão chegando à Justiça.</p>
-    <div class="grade-not">
-      <a class="noticia destaque" href="https://tribunaonline.com.br/cotidiano/golpe-do-boleto-falso-indenizacao/" target="_blank" rel="noopener">
-        <div class="foto"><img src="https://media.tribunaonline.com.br/wp-content/uploads/2026/12/Layna-39-og.jpg" alt="" loading="eager" referrerpolicy="no-referrer" onerror="this.parentNode.classList.add('sem')"><span>TribunaOnline</span></div>
-        <div class="texto"><small>TribunaOnline · 10/12/2026 · Espírito Santo</small><h3>Banco tem de pagar R$ 107 mil a vítima de golpe do boleto falso</h3><p>O Tribunal de Justiça do Espírito Santo manteve a condenação de um banco a devolver R$ 92 mil pagos num boleto adulterado e a pagar R$ 15 mil por danos morais. Ainda cabe recurso.</p><em>Ler a reportagem →</em></div>
-      </a>
-      <a class="noticia" href="https://ric.com.br/economia/golpe-falsa-central-pix-idosa-banco-devolve-29-mil/" target="_blank" rel="noopener">
-        <div class="foto"><img src="https://uploads.ric.com.br/uploads/2026/10/golpe-central-falsa-pix-idosa-banco-devolve.jpg" alt="" loading="eager" referrerpolicy="no-referrer" onerror="this.parentNode.classList.add('sem')"><span>Ric</span></div>
-        <div class="texto"><small>Ric · 01/10/2026 · Mato Grosso</small><h3>Golpe da falsa central: idosa transfere valor via Pix e banco devolve</h3><p>Convencida a contratar um empréstimo e transferir tudo, a vítima teve o empréstimo anulado, e o banco foi condenado a devolver R$ 29,7 mil.</p><em>Ler a reportagem →</em></div>
-      </a>
-      <a class="noticia" href="https://sbtnews.sbt.com.br/noticia/brasil/golpe-no-pix-9-em-cada-10-reembolsos-sao-negados" target="_blank" rel="noopener">
-        <div class="foto"><img src="https://sbtnews.sbt.com.br/imagens/pix_eec29bc92d.jpeg" alt="" loading="eager" referrerpolicy="no-referrer" onerror="this.parentNode.classList.add('sem')"><span>SBT News</span></div>
-        <div class="texto"><small>SBT News · 28/08/2026 · Brasil</small><h3>Golpe no Pix: 9 em cada 10 reembolsos são negados</h3><p>De janeiro a abril de 2026, as vítimas abriram 11,8 milhões de pedidos de devolução, e 10,7 milhões foram negados.</p><em>Ler a reportagem →</em></div>
-      </a>
-      <a class="noticia" href="https://www.agazeta.com.br/es/cotidiano/justica-condena-banco-a-cancelar-divida-de-vitima-de-golpe-no-es-0826" target="_blank" rel="noopener">
-        <div class="foto"><img src="https://files.ndeal.app/api/images/proxy?quality=100&amp;width=1200&amp;src=https://www.netdeal.com.br/api/images/producao.spayce.com.br/1794510950051_2023_01_11_tjes_947784_article.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.classList.add('sem')"><span>A Gazeta</span></div>
-        <div class="texto"><small>A Gazeta · 24/08/2026 · Vila Velha (ES)</small><h3>Justiça condena banco a cancelar dívida de vítima de golpe no ES</h3><p>No golpe do falso gerente, a cliente ficou com uma dívida de R$ 23 mil. O Juizado cancelou a dívida, mas negou os danos morais.</p><em>Ler a reportagem →</em></div>
-      </a>
-      <a class="noticia" href="https://www.metropoles.com/brasil/golpes-sobem-430-desde-2018-anuario-seguranca-publica" target="_blank" rel="noopener">
-        <div class="foto"><img src="https://i.metroimg.com/amykK7oPLtUjVimMy6dM1yP-E4Ob4wdePvvVDlm5Yug/rs:fill:1200:800:1/g:no/q:85/f:webp/plain/https://images.metroimg.com/2026/07/iStock-504246156.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.classList.add('sem')"><span>Metrópoles</span></div>
-        <div class="texto"><small>Metrópoles · 23/07/2026 · Brasil</small><h3>Golpes sobem 430% desde 2018 e lideram crimes contra o patrimônio</h3><p>O Anuário Brasileiro de Segurança Pública contou 2,26 milhões de estelionatos em 2025. Só 63,7 mil viraram processo penal.</p><em>Ler a reportagem →</em></div>
-      </a>
-    </div>
-    <p class="ressalva">Imagens e textos são dos veículos citados; clique para ler a reportagem completa. Cada caso tem a sua história: o resultado de um processo não garante o de outro, e decisões podem mudar em recurso.</p>
-  </div>
-</section>
-
-<section class="band numeros">
-  <div class="wrap">
-    <h2>O golpe virou o crime mais comum do país</h2>
-    <div class="num-grade">
-      <div class="num"><b>2,26 mi</b><p>registros de estelionato no Brasil em 2025, o maior número desde 2018.</p><a href="https://forumseguranca.org.br/wp-content/uploads/2026/07/anuario-2026.pdf" target="_blank" rel="noopener">Anuário Brasileiro de Segurança Pública 2026</a></div>
-      <div class="num"><b>258</b><p>golpes registrados por hora, em média, no mesmo ano.</p><a href="https://forumseguranca.org.br/wp-content/uploads/2026/07/anuario-2026.pdf" target="_blank" rel="noopener">Anuário Brasileiro de Segurança Pública 2026</a></div>
-      <div class="num"><b>9 em 10</b><p>pedidos de devolução do Pix pelo MED foram negados de janeiro a abril de 2026.</p><a href="https://sbtnews.sbt.com.br/noticia/brasil/golpe-no-pix-9-em-cada-10-reembolsos-sao-negados" target="_blank" rel="noopener">SBT News, com dados do Banco Central</a></div>
-      <div class="num"><b>6º</b><p>lugar do Espírito Santo na taxa de estelionato por habitante: 1.254,7 casos por 100 mil.</p><a href="https://www.metropoles.com/brasil/golpes-sobem-430-desde-2018-anuario-seguranca-publica" target="_blank" rel="noopener">Metrópoles, com dados do Anuário 2026</a></div>
-    </div>
-  </div>
-</section>
-
-<section class="band golpes" id="golpes">
-  <div class="wrap">
-    <h2>Os golpes que mais aparecem</h2>
-    <p class="intro">Quase todos funcionam do mesmo jeito: pressa, medo e alguém se passando por quem você confia.</p>
-    <div class="golpes-grade">
-      <article class="golpe">
-        <h3>Falsa central ou falso gerente</h3>
-        <p>Ligam ou mandam mensagem como se fossem do banco, falam de uma compra suspeita e pedem que você transfira o dinheiro para uma "conta segura", faça um empréstimo ou passe um código. Às vezes o número que aparece na tela é o do próprio banco.</p>
-        <p class="sinal"><strong>Sinal de alerta:</strong> banco nenhum pede transferência para proteger o seu dinheiro.</p>
-      </article>
-      <article class="golpe">
-        <h3>Conta invadida ou acesso remoto</h3>
-        <p>Aparecem Pix, compras ou empréstimos que você não fez, depois do roubo do celular, de um link aberto ou de um aplicativo instalado "para ajudar" na ligação.</p>
-        <p class="sinal"><strong>Sinal de alerta:</strong> pedirem para instalar aplicativo ou compartilhar a tela do celular.</p>
-      </article>
-      <article class="golpe">
-        <h3>Empréstimo feito no golpe</h3>
-        <p>No meio da conversa, contratam um empréstimo, aumentam o limite ou resgatam uma aplicação em seu nome, e o dinheiro sai logo em seguida por Pix.</p>
-        <p class="sinal"><strong>Sinal de alerta:</strong> dinheiro entrando na sua conta sem você ter pedido.</p>
-      </article>
-      <article class="golpe">
-        <h3>Falso parente ou falso advogado</h3>
-        <p>Pelo WhatsApp, alguém com a foto de um parente, ou dizendo ser advogado do seu processo, pede um Pix urgente para resolver um problema.</p>
-        <p class="sinal"><strong>Sinal de alerta:</strong> número novo e pressa. Ligue para a pessoa no número antigo antes de pagar.</p>
-      </article>
-      <article class="golpe">
-        <h3>Boleto falso</h3>
-        <p>O boleto chega com o código alterado, por e-mail, mensagem ou até impresso, e o pagamento cai na conta de outra pessoa.</p>
-        <p class="sinal"><strong>Sinal de alerta:</strong> nome de quem recebe diferente da empresa na hora de pagar.</p>
-      </article>
-    </div>
-  </div>
-</section>
-
-<section class="band agora" id="agora">
-  <div class="wrap">
-    <h2>Caiu agora? Faça isso primeiro</h2>
-    <p class="intro">Quanto antes, melhor. Os primeiros dias contam para conseguir o dinheiro de volta pelo próprio banco.</p>
-    <div class="passos">
-      <div class="passo urgente"><h3>Conteste no banco</h3><p>Pelo aplicativo ou pela central oficial, peça a devolução do Pix pelo MED, o mecanismo do Banco Central. O pedido pode ser feito em até 80 dias. Anote o protocolo.</p></div>
-      <div class="passo"><h3>Registre o boletim de ocorrência</h3><p>Pode ser pela delegacia on-line do seu estado. Conte tudo, com datas, valores e o número do golpista.</p></div>
-      <div class="passo"><h3>Guarde tudo</h3><p>Comprovantes, extratos, prints das conversas e das ligações. Não apague nada do celular.</p></div>
-      <div class="passo"><h3>Proteja a conta</h3><p>Troque senhas, desinstale aplicativos que mandaram instalar e, se o golpe foi pelo WhatsApp, denuncie o perfil no próprio aplicativo.</p></div>
-    </div>
-  </div>
-</section>
-
-<section class="band justica" id="justica">
-  <div class="wrap">
-    <div>
-      <h2>O banco pode ter de responder pelo prejuízo?</h2>
-      <p>Pode. O Superior Tribunal de Justiça tem uma súmula sobre isso:</p>
-      <blockquote>"As instituições financeiras respondem objetivamente pelos danos gerados por fortuito interno relativo a fraudes e delitos praticados por terceiros no âmbito de operações bancárias."<cite>Súmula 479 do STJ</cite></blockquote>
-      <p>Isso não quer dizer devolução automática. A Justiça olha caso a caso o que o banco poderia ter percebido ou impedido.</p>
-    </div>
-    <div>
-      <h3>O que costuma pesar na análise</h3>
-      <ul class="pesa">
-        <li>Várias operações em sequência, ou valores muito acima do que você costuma movimentar.</li>
-        <li>Empréstimo, aumento de limite ou resgate feito no meio do golpe.</li>
-        <li>Acesso por outro celular, em horário estranho, ou operações que você não fez.</li>
-        <li>A conta que recebeu o dinheiro: aberta há pouco, usada para receber de muita gente ou sem movimento compatível.</li>
-        <li>O aviso rápido ao banco e o pedido de devolução pelo MED.</li>
-      </ul>
-    </div>
-  </div>
-</section>
-
-<section class="band mitos" id="mitos">
-  <div class="wrap">
-    <h2>Mito ou verdade?</h2>
-    <div class="mitos-grade">
-      <div class="mito"><span class="tag g">Golpe</span><div class="frase">"O banco ligou pedindo para eu passar o dinheiro para uma conta segura."</div><p>Não existe conta segura. Desligue e ligue você para o número que está no verso do cartão.</p></div>
-      <div class="mito"><span class="tag d">Depende</span><div class="frase">"Fui eu que fiz o Pix, então não tenho direito a nada."</div><p>Nem sempre. Dá para contestar pelo MED, e a Justiça olha se o banco deixou passar sinais de que algo estava errado.</p></div>
-      <div class="mito"><span class="tag v">Verdade</span><div class="frase">"Existe prazo para pedir a devolução do Pix ao banco."</div><p>O pedido pelo MED pode ser feito em até 80 dias da transação. Quanto antes, maior a chance de achar o dinheiro na conta.</p></div>
-      <div class="mito"><span class="tag g">Golpe</span><div class="frase">"O funcionário do banco pediu o código que chegou por SMS."</div><p>O código é só seu. Quem pede código, senha ou para instalar aplicativo está tentando entrar na sua conta.</p></div>
-    </div>
-  </div>
-</section>
-
-<section class="band final">
-  <div class="wrap">
-    <div>
-      <h2>Quer que um analista olhe o seu caso?</h2>
-      <p>Conte o que aconteceu em cerca de 3 minutos. Um analista avalia se cabe pedir na Justiça a devolução do que foi perdido e retorna pelo WhatsApp.</p>
-    </div>
-    <a class="botao" href="analise.html">Quero que analisem o meu caso →</a>
-  </div>
-</section>
-
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+<header class="header"><div class="wrap header-inner"><a class="brand" href="#inicio"><img src="logo-levei1golpe-linha.png" alt="Levei1golpe" width="140" height="35"></a><nav class="head-nav" aria-label="Navegação principal"><a href="#noticias">Notícias</a><a href="#primeiros-passos">O que fazer</a><a href="#direitos">Seus direitos</a><a class="btn small" href="analise.html">Analisar meu caso <span aria-hidden="true">↗</span></a></nav></div></header>
+<main id="conteudo">
+<section class="hero" id="inicio"><div class="wrap hero-grid"><div><span class="eyebrow">Golpes do Pix e fraudes bancárias</span><h1>Caiu em um <em>golpe bancário?</em></h1><p class="sub">Saiba o que fazer.</p><p>Entenda como essas fraudes acontecem, o que fazer nas primeiras horas e em quais situações o banco pode responder pelo prejuízo.</p><a class="btn" href="analise.html">Quero que analisem o meu caso <span class="arrow" aria-hidden="true">→</span></a><div class="trust"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg> Cerca de 3 minutos · Não pedimos senhas</div></div><aside class="quick" aria-label="Acesso rápido"><h2>Encontre a informação que precisa</h2><a href="#primeiros-passos">Acabei de cair em um golpe <span aria-hidden="true">↓</span></a><a href="#tipos">Quero entender o que aconteceu <span aria-hidden="true">↓</span></a><a href="#direitos">O banco pode ser responsável? <span aria-hidden="true">↓</span></a></aside></div></section>
+<section class="news-section" id="noticias"><div class="wrap"><div class="news-head"><div><span class="eyebrow">Na imprensa</span><h2>Golpes bancários nas notícias</h2><p>Reportagens recentes para entender o problema e suas consequências.</p></div></div><div class="news-grid" aria-label="Reportagens">
+<a class="news-card feature" data-source="sbtnews.sbt.com.br" href="https://sbtnews.sbt.com.br/noticia/brasil/golpe-no-pix-9-em-cada-10-reembolsos-sao-negados" target="_blank" rel="noopener noreferrer"><div class="news-img"><span class="missing">Imagem da reportagem indisponível</span><img src="https://sbtnews.sbt.com.br/imagens/pix_eec29bc92d.jpeg" alt="Celular exibindo a marca Pix — imagem da reportagem SBT News" fetchpriority="high" referrerpolicy="no-referrer"></div><div class="news-body"><div class="news-meta"><strong>SBT News</strong> · 28/08/2026 · Brasil</div><h3>Golpe no Pix: 9 em cada 10 reembolsos são negados</h3><p>De janeiro a abril de 2026, foram 11,8 milhões de solicitações de devolução e 10,7 milhões de negativas.</p><span class="news-link">Ler a reportagem ↗</span></div></a>
+<a class="news-card" data-source="tribunaonline.com.br" href="https://tribunaonline.com.br/cotidiano/golpe-do-boleto-falso-indenizacao/" target="_blank" rel="noopener noreferrer"><div class="news-img"><span class="missing">Imagem da reportagem indisponível</span><img src="https://media.tribunaonline.com.br/wp-content/uploads/2026/12/Layna-39-og.jpg" alt="Ilustração de atendimento bancário publicada pela TribunaOnline" loading="lazy" referrerpolicy="no-referrer"></div><div class="news-body"><div class="news-meta"><strong>TribunaOnline</strong> · 10/12/2026 · ES</div><h3>Banco tem de pagar R$ 107 mil a vítima de golpe do boleto falso</h3><p>O TJES manteve a restituição de R$ 92 mil e a indenização de R$ 15 mil. Ainda cabe recurso.</p><span class="news-link">Ler a reportagem ↗</span></div></a>
+<a class="news-card" data-source="ric.com.br" href="https://ric.com.br/economia/golpe-falsa-central-pix-idosa-banco-devolve-29-mil/" target="_blank" rel="noopener noreferrer"><div class="news-img"><span class="missing">Imagem da reportagem indisponível</span><img src="https://uploads.ric.com.br/uploads/2026/10/golpe-central-falsa-pix-idosa-banco-devolve.jpg" alt="Fone de atendimento telefônico — imagem publicada pelo Ric" loading="lazy" referrerpolicy="no-referrer"></div><div class="news-body"><div class="news-meta"><strong>Ric</strong> · 01/10/2026 · Mato Grosso</div><h3>Golpe da falsa central: idosa transfere valor via Pix e banco devolve</h3><p>Após fraude envolvendo empréstimo, a Justiça anulou o contrato e determinou a devolução de R$ 29,7 mil.</p><span class="news-link">Ler a reportagem ↗</span></div></a>
+<a class="news-card" data-source="agazeta.com.br" href="https://www.agazeta.com.br/es/cotidiano/justica-condena-banco-a-cancelar-divida-de-vitima-de-golpe-no-es-0826" target="_blank" rel="noopener noreferrer"><div class="news-img"><span class="missing">Imagem da reportagem indisponível</span><img src="https://files.ndeal.app/api/images/proxy?quality=100&amp;width=1200&amp;src=https://www.netdeal.com.br/api/images/producao.spayce.com.br/1794510950051_2023_01_11_tjes_947784_article.jpg" alt="Imagem da reportagem de A Gazeta" loading="lazy" referrerpolicy="no-referrer"></div><div class="news-body"><div class="news-meta"><strong>A Gazeta</strong> · 24/08/2026 · Vila Velha (ES)</div><h3>Justiça condena banco a cancelar dívida de vítima de golpe no ES</h3><p>A dívida de R$ 23 mil foi cancelada. O pedido de indenização por danos morais foi negado.</p><span class="news-link">Ler a reportagem ↗</span></div></a>
+<a class="news-card" data-source="metropoles.com" href="https://www.metropoles.com/brasil/golpes-sobem-430-desde-2018-anuario-seguranca-publica" target="_blank" rel="noopener noreferrer"><div class="news-img"><span class="missing">Imagem da reportagem indisponível</span><img src="https://i.metroimg.com/amykK7oPLtUjVimMy6dM1yP-E4Ob4wdePvvVDlm5Yug/rs:fill:1200:800:1/g:no/q:85/f:webp/plain/https://images.metroimg.com/2026/07/iStock-504246156.jpg" alt="Computador e cartão bancário — imagem da reportagem Metrópoles" loading="lazy" referrerpolicy="no-referrer"></div><div class="news-body"><div class="news-meta"><strong>Metrópoles</strong> · 23/07/2026 · Brasil</div><h3>Golpes sobem 430% desde 2018 e lideram crimes contra o patrimônio</h3><p>O Anuário 2026 registrou 2,26 milhões de estelionatos em 2025; 63,7 mil viraram processo penal.</p><span class="news-link">Ler a reportagem ↗</span></div></a>
+</div><p class="caption">Fontes e imagens: veículos identificados em cada reportagem. Os casos noticiados não são apresentados como resultados deste projeto. Cada situação exige avaliação própria e decisões judiciais podem ser alteradas em recurso.</p></div></section>
+<section class="urgent" id="primeiros-passos"><div class="wrap"><div class="section-head"><span class="eyebrow">Orientação imediata</span><h2>Caiu agora? Faça isso primeiro.</h2><p>Entre em contato com o banco o quanto antes, pelos canais oficiais.</p></div><div class="steps"><article class="step"><h3>Conteste no banco</h3><p>Solicite a contestação da operação. Se foi Pix, peça a devolução pelo MED em até 80 dias da transação. Anote o protocolo. <a href="https://www.bcb.gov.br/estabilidadefinanceira/pix-seguranca" target="_blank" rel="noopener noreferrer">Orientações do BC</a>.</p></article><article class="step"><h3>Registre o boletim de ocorrência</h3><p>Procure a delegacia, inclusive a opção on-line do seu estado, e informe datas, valores e dados do ocorrido.</p></article><article class="step"><h3>Guarde tudo</h3><p>Preserve comprovantes, extratos, registros de chamadas e capturas de tela das conversas.</p></article><article class="step"><h3>Proteja a conta</h3><p>Avise o banco, bloqueie acessos suspeitos, troque senhas por um dispositivo seguro e denuncie perfis fraudulentos. Preserve as provas antes de remover aplicativos.</p></article></div><p class="caption">O prazo do MED não garante a devolução; ele é específico para transações Pix elegíveis. Não espere o retorno de um analista para avisar o banco.</p></div></section>
+<section class="section" id="tipos"><div class="wrap"><div class="section-head"><span class="eyebrow">Reconheça os sinais</span><h2>Os golpes que mais aparecem</h2><p>Pressão, medo e alguém fingindo ser uma pessoa ou instituição de confiança são características recorrentes.</p></div><div class="guide-grid"><div class="accordion">
+<details open><summary>Falsa central ou falso gerente</summary><div class="detail-body"><p>O criminoso imita o atendimento do banco, fala de uma compra suspeita e solicita transferências, empréstimos ou códigos.</p><span class="warning"><strong>Sinal de alerta:</strong> seu banco não pede que você envie dinheiro para uma suposta conta segura.</span></div></details>
+<details><summary>Conta invadida ou acesso remoto</summary><div class="detail-body"><p>Pix, compras e empréstimos não reconhecidos podem aparecer após roubo do celular, abertura de links ou instalação de aplicativos.</p><span class="warning"><strong>Sinal de alerta:</strong> solicitação para instalar programas ou compartilhar a tela.</span></div></details>
+<details><summary>Empréstimo feito no golpe</summary><div class="detail-body"><p>Durante a fraude, contratam crédito, aumentam limites ou resgatam investimentos e retiram os valores da conta.</p><span class="warning"><strong>Sinal de alerta:</strong> crédito que você não solicitou.</span></div></details>
+<details><summary>Falso parente ou falso advogado</summary><div class="detail-body"><p>Alguém usa a identidade de uma pessoa conhecida ou de um profissional para pedir um Pix urgente.</p><span class="warning"><strong>Sinal de alerta:</strong> número novo e pressa. Confirme pelo contato habitual.</span></div></details>
+<details><summary>Boleto falso</summary><div class="detail-body"><p>O código de pagamento é adulterado e o dinheiro acaba sendo enviado para outro destinatário.</p><span class="warning"><strong>Sinal de alerta:</strong> nome do beneficiário diferente do esperado.</span></div></details>
+</div><aside class="illustration"><div class="eyebrow">Exemplo ilustrativo de falsa central</div><div class="chat"><div class="chat-head"><b aria-hidden="true">B</b><div>Central de Segurança<small>online · simulação</small></div></div><div class="bubbles"><div class="bubble">Identificamos uma compra de R$ 4.890,00 no seu cartão. Foi você?</div><div class="bubble mine">Não fui eu!</div><div class="bubble">Para proteger seu saldo, vamos transferir tudo para uma conta segura.</div><div class="bubble">Confirme o Pix com o código enviado por SMS.</div></div><div class="chat-alert">É golpe</div></div><p class="caption">Não compartilhe códigos, senhas ou dados de acesso. Encerre o contato e procure o canal oficial do banco.</p></aside></div></div></section>
+<section class="section legal" id="direitos"><div class="wrap legal-grid"><div><span class="eyebrow">Entenda seus direitos</span><h2>O banco pode ter de responder pelo prejuízo?</h2><blockquote>“As instituições financeiras respondem objetivamente pelos danos gerados por fortuito interno relativo a fraudes e delitos praticados por terceiros no âmbito de operações bancárias.”<cite>Súmula 479 do STJ</cite></blockquote><p>Essa responsabilidade não significa reembolso automático. Devem ser consideradas as circunstâncias da fraude, as provas, a segurança do serviço e as eventuais causas de exclusão de responsabilidade.</p></div><div><h3>O que costuma pesar na análise</h3><ul class="checklist"><li>Operações em sequência ou de valor incompatível com o perfil de movimentação.</li><li>Empréstimo, aumento de limite ou resgate durante o golpe.</li><li>Acesso por outro aparelho, horário atípico ou transação não reconhecida.</li><li>Características da conta destinatária e indícios de movimentação incompatível.</li><li>Comunicação ao banco e solicitação de devolução pelo MED.</li></ul></div></div></section>
+<section class="section" id="numeros"><div class="wrap"><div class="section-head"><span class="eyebrow">Dados e contexto</span><h2>O golpe virou o crime mais comum do país</h2><p>Números do estelionato no Brasil e das contestações de Pix, conforme as fontes indicadas.</p></div><div class="stats"><article class="stat"><strong>2,26 mi</strong><p>Registros de estelionato em 2025, maior número desde 2018.</p><a href="https://forumseguranca.org.br/wp-content/uploads/2026/07/anuario-2026.pdf" target="_blank" rel="noopener noreferrer">Anuário de Segurança Pública 2026 ↗</a></article><article class="stat"><strong>258</strong><p>Golpes registrados por hora, em média, em 2025.</p><a href="https://forumseguranca.org.br/wp-content/uploads/2026/07/anuario-2026.pdf" target="_blank" rel="noopener noreferrer">Anuário de Segurança Pública 2026 ↗</a></article><article class="stat"><strong>9 em 10</strong><p>Pedidos de devolução pelo MED negados entre janeiro e abril de 2026.</p><a href="https://sbtnews.sbt.com.br/noticia/brasil/golpe-no-pix-9-em-cada-10-reembolsos-sao-negados" target="_blank" rel="noopener noreferrer">SBT News / Banco Central ↗</a></article><article class="stat"><strong>6º</strong><p>Lugar do ES na taxa de estelionato: 1.254,7 por 100 mil habitantes.</p><a href="https://www.metropoles.com/brasil/golpes-sobem-430-desde-2018-anuario-seguranca-publica" target="_blank" rel="noopener noreferrer">Metrópoles / Anuário 2026 ↗</a></article></div></div></section>
+<section class="section faq" id="duvidas"><div class="wrap"><div class="section-head"><span class="eyebrow">Perguntas frequentes</span><h2>Mito ou verdade?</h2></div><div class="accordion"><details><summary><span class="tag false">Golpe</span> “O banco pediu uma transferência para conta segura.”</summary><div class="detail-body"><p>Não faça a transferência. Desligue e procure você mesmo o número oficial do banco.</p></div></details><details><summary><span class="tag">Depende</span> “Fui eu que fiz o Pix, então não tenho direito a nada.”</summary><div class="detail-body"><p>Uma transação autorizada pode ter sido induzida por fraude. A contestação e a análise das circunstâncias podem esclarecer a situação, sem garantia de devolução.</p></div></details><details><summary><span class="tag">Verdade</span> “Existe prazo para pedir a devolução do Pix ao banco.”</summary><div class="detail-body"><p>O MED pode ser solicitado em até 80 dias da transação. Comunique o golpe imediatamente.</p></div></details><details><summary><span class="tag false">Golpe</span> “O funcionário pediu o código que chegou por SMS.”</summary><div class="detail-body"><p>Não compartilhe códigos ou senhas. Entre em contato com a instituição pelos canais oficiais.</p></div></details></div></div></section>
+<section class="final" id="analise"><div class="wrap final-grid"><div><span class="eyebrow">Análise individual</span><h2>Quer que um analista olhe o seu caso?</h2><p>Conte o que aconteceu em cerca de 3 minutos. Um analista recebe seu relato para triagem das circunstâncias e das possíveis orientações, com retorno pelo WhatsApp informado.</p><a class="btn" href="analise.html">Quero que analisem o meu caso <span class="arrow" aria-hidden="true">→</span></a><div class="trust">Não envie senhas ou códigos. A análise não garante resultado nem constitui contratação.</div></div><div class="final-steps" aria-label="Como funciona"><div><b>1</b> Você descreve o ocorrido.</div><div><b>2</b> O analista recebe o relato.</div><div><b>3</b> O retorno é feito pelo WhatsApp informado.</div></div></div></section>
+</main>
+<footer class="footer"><div class="wrap foot-inner"><div><p class="nucleo">Núcleo de Orientação e Combate aos Golpes Bancários do Rabello Teixeira Advogados</p><p class="contatos">Telefone e WhatsApp: <a href="tel:+553332671929">(33) 3267-1929</a> · <a href="https://wa.me/553332671929" target="_blank" rel="noopener noreferrer">abrir no WhatsApp</a></p></div><div class="foot-links"><a href="privacidade.html">Privacidade</a><a href="#inicio">Voltar ao início ↑</a></div></div></footer>
 <script>
 {
-  // Guarda a primeira chegada (UTM e link do post ou anúncio) na mesma chave que o
-  // formulário (analise.html) lê, para a origem do lead não se perder no clique.
+  for (const img of document.querySelectorAll('.news-card img')) {
+    img.addEventListener('error', () => { img.hidden = true; });
+    if (img.complete && !img.naturalWidth) img.hidden = true;
+  }
+  // Guarda a primeira chegada (UTM e link do post ou anúncio) na mesma chave que o formulário lê.
   const CHAVE = "relato-golpe-atribuicao";
   const q = new URLSearchParams(location.search);
   const atual = {
