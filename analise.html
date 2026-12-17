@@ -30,11 +30,12 @@
     background: var(--fundo); color: var(--texto); line-height: 1.55; font-size: 16px;
     min-height: 100vh; display: flex; flex-direction: column;
   }
-  header { background: var(--grafite); padding: 14px 20px; }
+  header { background: #fff; border-bottom: 1px solid var(--linha); padding: 10px 20px; }
+  .marca img { display: block; height: 42px; width: auto; }
   header > div { max-width: 680px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
   .marca { color: #fff; font: 800 22px Archivo, "Arial Narrow", sans-serif; text-decoration: none; letter-spacing: -.3px; }
   .marca span { color: var(--dourado); }
-  header a.mini { color: #fff; font-weight: 600; font-size: 14px; text-decoration: none; border: 1.5px solid rgba(255,255,255,.45); border-radius: 99px; padding: 8px 14px; white-space: nowrap; }
+  header a.mini { color: var(--grafite); font-weight: 600; font-size: 14px; text-decoration: none; border: 1.5px solid var(--grafite); border-radius: 99px; padding: 8px 14px; white-space: nowrap; }
   header a.mini:hover { border-color: var(--dourado); }
   h1, h2 { font-family: Archivo, "Arial Narrow", sans-serif; color: var(--grafite); }
   form { background: #fff; border: 1px solid var(--linha); border-radius: 20px; padding: clamp(20px, 4vw, 34px); box-shadow: 0 20px 40px -30px rgba(19,41,94,.35); }
@@ -85,7 +86,7 @@
 </style>
 </head>
 <body>
-<header><div><a class="marca" href="./">Levei<span>1</span>golpe</a><a class="mini" href="./">Entender os golpes</a></div></header>
+<header><div><a class="marca" href="./"><img src="logo-levei1golpe.png" alt="Levei1golpe" width="96" height="48"></a><a class="mini" href="./">Entender os golpes</a></div></header>
 
 <main>
   <div class="demo" id="demo">Cópia de teste: o envio não vai para o escritório.</div>

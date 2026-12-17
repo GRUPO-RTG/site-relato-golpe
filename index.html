@@ -28,11 +28,12 @@
   .intro { max-width: 640px; color: var(--suave); font-size: 17px; margin-bottom: 32px; }
 
   /* topo */
-  .topo { background: var(--azul); padding: 14px max(5vw, 16px); position: sticky; top: 0; z-index: 5; }
+  .topo { background: var(--creme); border-bottom: 1px solid var(--linha); padding: 10px max(5vw, 16px); position: sticky; top: 0; z-index: 5; }
+  .marca img { display: block; height: 46px; width: auto; }
   .topo .wrap { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
   .marca { color: #fff; font-weight: 800; font-size: 22px; text-decoration: none; letter-spacing: -.3px; }
   .marca span { color: var(--lar); }
-  .topo a.mini { color: #fff; font-weight: 600; font-size: 14px; text-decoration: none; border: 1.5px solid rgba(255,255,255,.45); border-radius: 99px; padding: 8px 14px; white-space: nowrap; }
+  .topo a.mini { color: var(--azul); font-weight: 600; font-size: 14px; text-decoration: none; border: 1.5px solid var(--azul); border-radius: 99px; padding: 8px 14px; white-space: nowrap; }
   .topo a.mini:hover { border-color: var(--lar); }
 
   /* botão */
@@ -161,7 +162,7 @@
 
 <header class="topo">
   <div class="wrap">
-    <a class="marca" href="./">Levei<span>1</span>golpe</a>
+    <a class="marca" href="./"><img src="logo-levei1golpe.png" alt="Levei1golpe" width="96" height="48"></a>
     <a class="mini" href="analise.html">Analisar meu caso</a>
   </div>
 </header>
