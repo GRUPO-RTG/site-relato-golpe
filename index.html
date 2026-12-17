@@ -130,14 +130,24 @@
       <div class="acoes"><button type="button" class="voltar" data-voltar>Voltar</button><button type="button" class="principal" data-avancar>Continuar</button></div>
     </section>
 
-    <!-- 3 · banco -->
+    <!-- 3 · bancos: quem recebeu e de onde saiu -->
     <section class="passo" data-passo="banco">
-      <h2>De qual banco ou aplicativo saiu o dinheiro?</h2>
-      <p class="dica">É a sua conta, de onde o dinheiro foi tirado.</p>
-      <select id="banco" data-codigo="banco" data-pergunta="De qual banco ou aplicativo saiu o dinheiro?" required>
-        <option value="">Escolha</option>
-        <option>Banco do Brasil</option><option>Banestes</option><option>BMG</option><option>Bradesco</option><option>C6 Bank</option><option>Caixa</option><option>Inter</option><option>Itaú</option><option>Mercado Pago</option><option>Neon</option><option>Nubank</option><option>PagBank</option><option>Banco Pan</option><option>PicPay</option><option>Santander</option><option>Sicoob</option><option>Sicredi</option><option>Outro</option>
-      </select>
+      <div class="pergunta">
+        <h2>Para qual banco ou aplicativo o dinheiro foi enviado?</h2>
+        <p class="dica">É o banco da conta que recebeu o dinheiro. Ele aparece no comprovante do Pix ou da transferência.</p>
+        <select id="destino" data-codigo="destino" data-pergunta="Para qual banco ou aplicativo o dinheiro foi enviado?" required>
+          <option value="">Escolha</option>
+          <option>Banco do Brasil</option><option>Banestes</option><option>BMG</option><option>Bradesco</option><option>C6 Bank</option><option>Caixa</option><option>Inter</option><option>Itaú</option><option>Mercado Pago</option><option>Neon</option><option>Nubank</option><option>PagBank</option><option>Banco Pan</option><option>PicPay</option><option>Santander</option><option>Sicoob</option><option>Sicredi</option><option>Outro</option><option>Mais de um banco</option><option>Não sei</option>
+        </select>
+      </div>
+      <div class="pergunta">
+        <h2>E a sua conta, de qual banco ou aplicativo é?</h2>
+        <p class="dica">É a sua conta, de onde o dinheiro saiu.</p>
+        <select id="banco" data-codigo="banco" data-pergunta="De qual banco ou aplicativo saiu o dinheiro?" required>
+          <option value="">Escolha</option>
+          <option>Banco do Brasil</option><option>Banestes</option><option>BMG</option><option>Bradesco</option><option>C6 Bank</option><option>Caixa</option><option>Inter</option><option>Itaú</option><option>Mercado Pago</option><option>Neon</option><option>Nubank</option><option>PagBank</option><option>Banco Pan</option><option>PicPay</option><option>Santander</option><option>Sicoob</option><option>Sicredi</option><option>Outro</option>
+        </select>
+      </div>
       <div class="erro"></div>
       <div class="acoes"><button type="button" class="voltar" data-voltar>Voltar</button><button type="button" class="principal" data-avancar>Continuar</button></div>
     </section>
