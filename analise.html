@@ -46,6 +46,7 @@
   .passo.ativo { display: block; animation: entra .2s ease; }
   @keyframes entra { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
   h1 { font-size: clamp(30px, 5vw, 40px); line-height: 1.08; font-weight: 800; margin: 10px 0 14px; }
+  h1 .h1-sub { display: block; font-size: .6em; font-weight: 700; line-height: 1.2; margin-top: 6px; }
   h2 { font-size: 1.35rem; line-height: 1.25; font-weight: 800; margin: 0 0 6px; }
   .dica { color: var(--suave); font-size: .92rem; margin: 0 0 16px; }
   p { margin: 0 0 14px; }
@@ -96,7 +97,7 @@
     <!-- 0 · abertura -->
     <section class="passo ativo" data-passo="abertura">
       <span class="selo">Leva cerca de 3 minutos</span>
-      <h1>Foi vítima de golpe? Conte o que aconteceu</h1>
+      <h1>Foi vítima de golpe?<span class="h1-sub">Conte o que aconteceu</span></h1>
       <p>Um analista vai avaliar se cabe pedir na Justiça a devolução do que foi perdido.</p>
       <p class="dica">Responda com calma. Não peça nada a ninguém por mensagem e não envie senhas: aqui você só conta o que houve.</p>
       <div class="acoes"><button type="button" class="principal" data-avancar>Começar</button></div>
