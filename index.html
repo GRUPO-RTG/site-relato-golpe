@@ -45,6 +45,9 @@
   p { margin: 0 0 14px; }
   .cartao { background: #fff; border: 1px solid var(--linha); border-radius: 12px; padding: 20px; }
   .pergunta + .pergunta { margin-top: 22px; }
+  .moeda { position: relative; }
+  .moeda span { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); font-weight: 600; color: var(--grafite); pointer-events: none; }
+  .moeda input[type=text] { padding-left: 46px; font-size: 1.15rem; font-weight: 600; }
   .opcoes { display: grid; gap: 10px; }
   .opcao { display: flex; gap: 12px; align-items: flex-start; padding: 13px 14px; border: 1.5px solid var(--linha); border-radius: 10px; background: #fff; cursor: pointer; font-size: .97rem; }
   .opcao:hover { border-color: var(--dourado); }
@@ -156,13 +159,8 @@
     <section class="passo" data-passo="valores">
       <div class="pergunta">
         <h2>Qual foi o valor total perdido?</h2>
-        <p class="dica">Some tudo: Pix, compras e empréstimos.</p>
-        <div class="opcoes" data-codigo="valor" data-pergunta="Qual foi o valor total perdido?" data-tipo="radio">
-          <label class="opcao"><input type="radio" name="valor" value="Até R$ 5 mil">Até R$ 5 mil</label>
-          <label class="opcao"><input type="radio" name="valor" value="De R$ 5 mil a R$ 10 mil">De R$ 5 mil a R$ 10 mil</label>
-          <label class="opcao"><input type="radio" name="valor" value="De R$ 10 mil a R$ 30 mil">De R$ 10 mil a R$ 30 mil</label>
-          <label class="opcao"><input type="radio" name="valor" value="Mais de R$ 30 mil">Mais de R$ 30 mil</label>
-        </div>
+        <p class="dica">Some tudo: Pix, compras e empréstimos. Se não souber o valor exato, coloque o aproximado.</p>
+        <div class="moeda"><span>R$</span><input type="text" id="valor" inputmode="numeric" autocomplete="off" maxlength="13" placeholder="0" data-codigo="valor" data-prefixo="R$ " data-pergunta="Qual foi o valor total perdido?" required></div>
       </div>
       <div class="pergunta">
         <h2>Quantas operações foram feitas?</h2>
@@ -173,12 +171,12 @@
         </div>
       </div>
       <div class="pergunta">
-        <h2>Quando aconteceu?</h2>
-        <div class="opcoes" data-codigo="quando" data-pergunta="Quando aconteceu?" data-tipo="radio">
-          <label class="opcao"><input type="radio" name="quando" value="Nos últimos 30 dias">Nos últimos 30 dias</label>
-          <label class="opcao"><input type="radio" name="quando" value="Entre 1 e 3 meses">Entre 1 e 3 meses atrás</label>
-          <label class="opcao"><input type="radio" name="quando" value="Entre 3 meses e 1 ano">Entre 3 meses e 1 ano atrás</label>
-          <label class="opcao"><input type="radio" name="quando" value="Há mais de 1 ano">Há mais de 1 ano</label>
+        <h2>Há quanto tempo isso aconteceu?</h2>
+        <div class="opcoes" data-codigo="quando" data-pergunta="Há quanto tempo isso aconteceu?" data-tipo="radio">
+          <label class="opcao"><input type="radio" name="quando" value="Menos de 30 dias">Menos de 30 dias</label>
+          <label class="opcao"><input type="radio" name="quando" value="De 1 a 3 meses">De 1 a 3 meses</label>
+          <label class="opcao"><input type="radio" name="quando" value="De 3 meses a 1 ano">De 3 meses a 1 ano</label>
+          <label class="opcao"><input type="radio" name="quando" value="Mais de 1 ano">Mais de 1 ano</label>
         </div>
       </div>
       <div class="erro"></div>
@@ -349,8 +347,16 @@
     const tipo = el.dataset.tipo;
     if (tipo === "radio") return (el.querySelector("input:checked") || {}).value || "";
     if (tipo === "checkbox") return [...el.querySelectorAll("input:checked")].map((x) => x.value).join("; ");
-    return (el.value || "").trim();
+    const v = (el.value || "").trim();
+    return v && el.dataset.prefixo ? el.dataset.prefixo + v : v;
   };
+
+  // Valor em reais: só números, com ponto de milhar (12500 → 12.500).
+  const campoValor = document.getElementById("valor");
+  campoValor.addEventListener("input", () => {
+    const d = campoValor.value.replace(/\D/g, "").replace(/^0+/, "").slice(0, 10);
+    campoValor.value = d.replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+  });
 
   const validar = (passo) => {
     const erro = passo.querySelector(".erro");
