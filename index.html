@@ -81,13 +81,27 @@
 
   /* notícias */
   .noticias { background: #fff; }
-  .lista-not { display: grid; gap: 0; border-top: 2px solid var(--azul); }
-  .noticia { display: grid; grid-template-columns: 170px minmax(0, 1fr); gap: 24px; padding: 22px 0; border-bottom: 1px solid var(--linha); }
-  .noticia .fonte { font-weight: 600; color: var(--azul); font-size: 15px; }
-  .noticia .fonte small { display: block; color: var(--suave); font-weight: 400; }
-  .noticia h3 a { text-decoration: none; }
-  .noticia h3 a:hover { text-decoration: underline; text-decoration-color: var(--lar); text-decoration-thickness: 3px; }
-  .noticia p { color: var(--suave); margin: 0; }
+  .grade-not { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
+  .noticia { display: flex; flex-direction: column; background: var(--creme); border-radius: 16px; overflow: hidden; text-decoration: none; color: var(--ink); border: 1px solid var(--linha); transition: transform .15s, box-shadow .15s; }
+  .noticia:hover { transform: translateY(-3px); box-shadow: 0 18px 30px -22px rgba(19,41,94,.5); }
+  .noticia:focus-visible { outline: 3px solid var(--azul); outline-offset: 3px; }
+  .noticia .foto { position: relative; aspect-ratio: 16 / 9; background: var(--azul); }
+  .noticia .foto img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .noticia .foto span { position: absolute; left: 12px; bottom: 12px; background: #fff; color: var(--azul); font-weight: 700; font-size: 13px; padding: 4px 10px; border-radius: 6px; }
+  .noticia .foto.sem img { display: none; }
+  .noticia .foto.sem span { left: 50%; top: 50%; bottom: auto; transform: translate(-50%, -50%); font-size: 16px; }
+  .noticia .texto { padding: 18px 20px 20px; display: flex; flex-direction: column; flex: 1; }
+  .noticia small { color: var(--suave); font-size: 13px; margin-bottom: 6px; }
+  .noticia h3 { font-size: 19px; }
+  .noticia p { color: var(--suave); margin: 0 0 14px; font-size: 15px; }
+  .noticia em { margin-top: auto; font-style: normal; font-weight: 600; color: var(--azul); font-size: 14px; }
+  .noticia.destaque { grid-column: 1 / -1; flex-direction: row; background: var(--azul); border-color: var(--azul); color: #fff; }
+  .noticia.destaque .foto { flex: 1.2; aspect-ratio: auto; min-height: 300px; }
+  .noticia.destaque .texto { flex: 1; padding: clamp(22px, 3vw, 40px); justify-content: center; }
+  .noticia.destaque h3 { color: #fff; font-size: clamp(24px, 2.6vw, 32px); line-height: 1.12; }
+  .noticia.destaque small, .noticia.destaque p { color: #dfe5f5; }
+  .noticia.destaque p { font-size: 16px; }
+  .noticia.destaque em { color: var(--lar); margin-top: 6px; }
   .ressalva { font-size: 14px; color: var(--suave); margin-top: 18px; }
 
   /* primeiras horas */
@@ -128,18 +142,19 @@
 
   @media (max-width: 900px) {
     .hero .wrap, .justica .wrap { grid-template-columns: minmax(0, 1fr); }
-    .num-grade, .passos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .num-grade, .passos, .grade-not { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .noticia.destaque { flex-direction: column; }
+    .noticia.destaque .foto { aspect-ratio: 16 / 9; min-height: 0; flex: none; }
     .hero::before { width: 620px; height: 620px; right: -360px; top: auto; bottom: -260px; border-width: 50px; }
     .hero::after { display: none; }
   }
   @media (max-width: 560px) {
-    .num-grade, .passos { grid-template-columns: minmax(0, 1fr); }
-    .noticia { grid-template-columns: minmax(0, 1fr); gap: 6px; }
+    .num-grade, .passos, .grade-not { grid-template-columns: minmax(0, 1fr); }
     .cel { width: min(280px, 92%); }
     .selo-golpe { left: -6px; font-size: 18px; }
     .topo a.mini { padding: 7px 11px; font-size: 13px; }
   }
-  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .botao { transition: none; } }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .botao, .noticia { transition: none; } }
 </style>
 </head>
 <body>
@@ -175,6 +190,36 @@
       </div>
       <p class="legenda">Exemplo ilustrativo de falsa central.</p>
     </div>
+  </div>
+</section>
+
+<section class="band noticias" id="noticias">
+  <div class="wrap">
+    <h2>Nas notícias</h2>
+    <p class="intro">Casos recentes que mostram como esses golpes estão chegando à Justiça.</p>
+    <div class="grade-not">
+      <a class="noticia destaque" href="https://tribunaonline.com.br/cotidiano/golpe-do-boleto-falso-indenizacao/" target="_blank" rel="noopener">
+        <div class="foto"><img src="https://media.tribunaonline.com.br/wp-content/uploads/2026/12/Layna-39-og.jpg" alt="" loading="eager" referrerpolicy="no-referrer" onerror="this.parentNode.classList.add('sem')"><span>TribunaOnline</span></div>
+        <div class="texto"><small>TribunaOnline · 10/12/2026 · Espírito Santo</small><h3>Banco tem de pagar R$ 107 mil a vítima de golpe do boleto falso</h3><p>O Tribunal de Justiça do Espírito Santo manteve a condenação de um banco a devolver R$ 92 mil pagos num boleto adulterado e a pagar R$ 15 mil por danos morais. Ainda cabe recurso.</p><em>Ler no TribunaOnline →</em></div>
+      </a>
+      <a class="noticia" href="https://ric.com.br/economia/golpe-falsa-central-pix-idosa-banco-devolve-29-mil/" target="_blank" rel="noopener">
+        <div class="foto"><img src="https://uploads.ric.com.br/uploads/2026/10/golpe-central-falsa-pix-idosa-banco-devolve.jpg" alt="" loading="eager" referrerpolicy="no-referrer" onerror="this.parentNode.classList.add('sem')"><span>Ric</span></div>
+        <div class="texto"><small>Ric · 01/10/2026 · Mato Grosso</small><h3>Golpe da falsa central: idosa transfere valor via Pix e banco devolve</h3><p>Convencida a contratar um empréstimo e transferir tudo, a vítima teve o empréstimo anulado, e o banco foi condenado a devolver R$ 29,7 mil.</p><em>Ler no Ric →</em></div>
+      </a>
+      <a class="noticia" href="https://sbtnews.sbt.com.br/noticia/brasil/golpe-no-pix-9-em-cada-10-reembolsos-sao-negados" target="_blank" rel="noopener">
+        <div class="foto"><img src="https://sbtnews.sbt.com.br/imagens/pix_eec29bc92d.jpeg" alt="" loading="eager" referrerpolicy="no-referrer" onerror="this.parentNode.classList.add('sem')"><span>SBT News</span></div>
+        <div class="texto"><small>SBT News · 28/08/2026 · Brasil</small><h3>Golpe no Pix: 9 em cada 10 reembolsos são negados</h3><p>De janeiro a abril de 2026, as vítimas abriram 11,8 milhões de pedidos de devolução, e 10,7 milhões foram negados.</p><em>Ler no SBT News →</em></div>
+      </a>
+      <a class="noticia" href="https://www.agazeta.com.br/es/cotidiano/justica-condena-banco-a-cancelar-divida-de-vitima-de-golpe-no-es-0826" target="_blank" rel="noopener">
+        <div class="foto"><img src="https://files.ndeal.app/api/images/proxy?quality=100&amp;width=1200&amp;src=https://www.netdeal.com.br/api/images/producao.spayce.com.br/1794510950051_2023_01_11_tjes_947784_article.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.classList.add('sem')"><span>A Gazeta</span></div>
+        <div class="texto"><small>A Gazeta · 24/08/2026 · Vila Velha (ES)</small><h3>Justiça condena banco a cancelar dívida de vítima de golpe no ES</h3><p>No golpe do falso gerente, a cliente ficou com uma dívida de R$ 23 mil. O Juizado cancelou a dívida, mas negou os danos morais.</p><em>Ler no A Gazeta →</em></div>
+      </a>
+      <a class="noticia" href="https://www.metropoles.com/brasil/golpes-sobem-430-desde-2018-anuario-seguranca-publica" target="_blank" rel="noopener">
+        <div class="foto"><img src="https://i.metroimg.com/amykK7oPLtUjVimMy6dM1yP-E4Ob4wdePvvVDlm5Yug/rs:fill:1200:800:1/g:no/q:85/f:webp/plain/https://images.metroimg.com/2026/07/iStock-504246156.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.classList.add('sem')"><span>Metrópoles</span></div>
+        <div class="texto"><small>Metrópoles · 23/07/2026 · Brasil</small><h3>Golpes sobem 430% desde 2018 e lideram crimes contra o patrimônio</h3><p>O Anuário Brasileiro de Segurança Pública contou 2,26 milhões de estelionatos em 2025. Só 63,7 mil viraram processo penal.</p><em>Ler no Metrópoles →</em></div>
+      </a>
+    </div>
+    <p class="ressalva">Imagens e textos são dos veículos citados; clique para ler a reportagem completa. Cada caso tem a sua história: o resultado de um processo não garante o de outro, e decisões podem mudar em recurso.</p>
   </div>
 </section>
 
@@ -221,41 +266,6 @@
         <p class="sinal"><strong>Sinal de alerta:</strong> nome de quem recebe diferente da empresa na hora de pagar.</p>
       </article>
     </div>
-  </div>
-</section>
-
-<section class="band noticias" id="noticias">
-  <div class="wrap">
-    <h2>Nas notícias</h2>
-    <p class="intro">Casos recentes que mostram como esses golpes estão chegando à Justiça.</p>
-    <div class="lista-not">
-      <article class="noticia">
-        <div class="fonte">TribunaOnline<small>10/12/2026 · Espírito Santo</small></div>
-        <div><h3><a href="https://tribunaonline.com.br/cotidiano/golpe-do-boleto-falso-indenizacao/" target="_blank" rel="noopener">Banco tem de pagar R$ 107 mil a vítima de golpe do boleto falso</a></h3>
-        <p>O Tribunal de Justiça do Espírito Santo manteve a condenação de um banco a devolver R$ 92 mil pagos num boleto adulterado e a pagar R$ 15 mil por danos morais. Ainda cabe recurso.</p></div>
-      </article>
-      <article class="noticia">
-        <div class="fonte">Ric<small>01/10/2026 · Mato Grosso</small></div>
-        <div><h3><a href="https://ric.com.br/economia/golpe-falsa-central-pix-idosa-banco-devolve-29-mil/" target="_blank" rel="noopener">Golpe da falsa central: idosa transfere valor via Pix e banco devolve</a></h3>
-        <p>Convencida pela falsa central a contratar um empréstimo e transferir tudo, a vítima teve o empréstimo anulado, e o banco foi condenado a devolver R$ 29,7 mil.</p></div>
-      </article>
-      <article class="noticia">
-        <div class="fonte">SBT News<small>28/08/2026 · Brasil</small></div>
-        <div><h3><a href="https://sbtnews.sbt.com.br/noticia/brasil/golpe-no-pix-9-em-cada-10-reembolsos-sao-negados" target="_blank" rel="noopener">Golpe no Pix: 9 em cada 10 reembolsos são negados</a></h3>
-        <p>Pelos dados do Banco Central, de janeiro a abril de 2026 as vítimas abriram 11,8 milhões de pedidos de devolução, e 10,7 milhões foram negados.</p></div>
-      </article>
-      <article class="noticia">
-        <div class="fonte">A Gazeta<small>24/08/2026 · Vila Velha (ES)</small></div>
-        <div><h3><a href="https://www.agazeta.com.br/es/cotidiano/justica-condena-banco-a-cancelar-divida-de-vitima-de-golpe-no-es-0826" target="_blank" rel="noopener">Justiça condena banco a cancelar dívida de vítima de golpe no ES</a></h3>
-        <p>No golpe do falso gerente, com o número do banco aparecendo na tela, a cliente ficou com uma dívida de R$ 23 mil. O Juizado cancelou a dívida, mas negou os danos morais.</p></div>
-      </article>
-      <article class="noticia">
-        <div class="fonte">Metrópoles<small>23/07/2026 · Brasil</small></div>
-        <div><h3><a href="https://www.metropoles.com/brasil/golpes-sobem-430-desde-2018-anuario-seguranca-publica" target="_blank" rel="noopener">Golpes sobem 430% desde 2018 e lideram crimes contra o patrimônio</a></h3>
-        <p>O Anuário Brasileiro de Segurança Pública contou 2,26 milhões de estelionatos em 2025. Só 63,7 mil viraram processo penal.</p></div>
-      </article>
-    </div>
-    <p class="ressalva">Cada caso tem a sua história: o resultado de um processo não garante o de outro, e decisões podem mudar em recurso.</p>
   </div>
 </section>
 
